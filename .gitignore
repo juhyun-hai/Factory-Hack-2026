@@ -1,0 +1,42 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large public datasets (downloaded reproducibly via scripts/README instructions)
+data/
+
+# Large local caches & interactive trace logs (keep lightweight results/benchmarks/*.json!)
+results/feature_cache/
+results/runs/
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# LaTeX intermediate build artifacts (keep paper/main.tex, references.bib, main.pdf & figures/)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# Environment, secrets, local agent state & OS files
+.omc/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

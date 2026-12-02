@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "studio": {
+      "type": "service",
+      "command": ".venv/bin/uvicorn mfg_agent.api.main:app --host 127.0.0.1 --port $PASEO_PORT",
+      "port": 8000
+    },
+    "benchmark": {
+      "command": ".venv/bin/python scripts/run_experiments.py"
+    },
+    "e2e": {
+      "command": ".venv/bin/python scripts/verify_studio_e2e.py"
+    }
+  }
+}

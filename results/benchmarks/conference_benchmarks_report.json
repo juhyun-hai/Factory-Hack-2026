@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-02T01:34:33.693649+00:00",
+  "mvtec_5category": {
+    "total_test_images": 535,
+    "per_category": {
+      "metal_nut": {
+        "n_train_good": 60,
+        "n_test": 60,
+        "n_anomalies": 48,
+        "global_cls_auroc": 0.8646,
+        "patchcore_l12_auroc": 1.0,
+        "patchcore_multilayer_ours_auroc": 0.9983,
+        "delta_vs_global_cls": 0.1337
+      },
+      "bottle": {
+        "n_train_good": 40,
+        "n_test": 83,
+        "n_anomalies": 63,
+        "global_cls_auroc": 0.9944,
+        "patchcore_l12_auroc": 1.0,
+        "patchcore_multilayer_ours_auroc": 1.0,
+        "delta_vs_global_cls": 0.0056
+      },
+      "capsule": {
+        "n_train_good": 40,
+        "n_test": 132,
+        "n_anomalies": 109,
+        "global_cls_auroc": 0.8724,
+        "patchcore_l12_auroc": 0.9262,
+        "patchcore_multilayer_ours_auroc": 0.9585,
+        "delta_vs_global_cls": 0.0862
+      },
+      "screw": {
+        "n_train_good": 40,
+        "n_test": 160,
+        "n_anomalies": 119,
+        "global_cls_auroc": 0.4876,
+        "patchcore_l12_auroc": 0.8789,
+        "patchcore_multilayer_ours_auroc": 0.7061,
+        "delta_vs_global_cls": 0.2185
+      },
+      "transistor": {
+        "n_train_good": 40,
+        "n_test": 100,
+        "n_anomalies": 40,
+        "global_cls_auroc": 0.8488,
+        "patchcore_l12_auroc": 0.9529,
+        "patchcore_multilayer_ours_auroc": 0.9837,
+        "delta_vs_global_cls": 0.135
+      }
+    },
+    "mean_global_cls_auroc": 0.8136,
+    "mean_patchcore_l12_auroc": 0.9516,
+    "mean_patchcore_multilayer_ours_auroc": 0.9293
+  },
+  "nasa_cmapss_fd001": {
+    "n_train_engines": 100,
+    "n_test_engines": 100,
+    "lag1_autocorr": 0.8276,
+    "methods": {
+      "granite_ttm_raw": {
+        "label": "Baseline: Frozen Granite TTM-r2 (Raw Sensors)",
+        "critical_auroc": 0.9856,
+        "critical_f1": 0.8571,
+        "critical_acc": 0.93,
+        "rul_rmse": 21.57,
+        "rul_r2": 0.7103
+      },
+      "granite_ttm_causal_baseline": {
+        "label": "Ours Step 1: Granite TTM-r2 + Causal Init-Cycle Centering",
+        "critical_auroc": 0.9808,
+        "critical_f1": 0.84,
+        "critical_acc": 0.92,
+        "rul_rmse": 23.46,
+        "rul_r2": 0.6573
+      },
+      "ours_ttm_plus_tabicl_fusion": {
+        "label": "Ours Full: Causal Granite TTM-r2 + Trajectory Features",
+        "critical_auroc": 0.9824,
+        "critical_f1": 0.8571,
+        "critical_acc": 0.93,
+        "rul_rmse": 23.31,
+        "rul_r2": 0.6616
+      },
+      "tabicl_v2_only": {
+        "label": "Frozen TabICLv2 Only (Causal Trajectory Features)",
+        "critical_auroc": 0.9824,
+        "critical_f1": 0.8462,
+        "critical_acc": 0.92,
+        "rul_rmse": null,
+        "rul_r2": null
+      }
+    }
+  }
+}

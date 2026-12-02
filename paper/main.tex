@@ -1,0 +1,254 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.78in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{LACE: Label-Free Disagreement-Aware Online Cascades for Frozen Foundation Models in Unsupervised Anomaly Detection}}
+
+\author{
+  Anonymous Authors\\
+  \textit{Single-Method Research Manuscript (ICLR / NeurIPS Main Track Format)}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pretrained Foundation Models (FMs) enable strong zero-fine-tuning industrial anomaly detection (AD), but deploying high-capacity backbones or high-resolution representations on every incoming sample is computationally prohibitive. Existing model cascades train routers or calibrate accuracy risk using labeled data, making them inapplicable to \emph{unsupervised} AD where zero anomaly labels exist; meanwhile, label-free scalar margin heuristics ($|z_1(x)-\theta_1| \le w$) discard the spatial and temporal structure already computed by Stage-1 and break under streaming distribution shift.
+We propose \textbf{LACE} (\textbf{L}abel-Free \textbf{A}greement-\textbf{C}ontrolled \textbf{E}scalation), a single, modality-agnostic cascade framework for any frozen two-stage FM pair $(f_1 \to f_2)$ with zero anomaly labels.
+First, LACE learns a \emph{self-supervised conditional disagreement estimator} $\hat{\eta}(\psi_1(x)) \approx \mathbb{P}(\hat{y}_1(x) \neq \hat{y}_2(x) \mid \psi_1(x))$ solely from Stage-1 structural descriptors $\psi_1(x)$ (zero extra FM passes) and unlabeled $(f_1, f_2)$ decision disagreements; we prove (Theorem~\ref{thm:np}) that thresholding $\eta^*(\psi_1(x))$ is Neyman-Pearson compute-optimal among all policies controlling disagreement risk $\le \epsilon$.
+Second, on stationary unlabeled streams, LACE calibrates a single nested threshold via 1D Fixed-Sequence Learn-Then-Test (Theorem~\ref{thm:fst}), achieving distribution-free finite-sample agreement control without Bonferroni multiplicity collapse.
+Third, under arbitrary non-stationary drift, LACE introduces \emph{quantile-space sparse-audit Horvitz-Thompson online control} (Theorem~\ref{thm:online}), guaranteeing $O(T^{-1/2})$ long-run agreement convergence with zero exchangeability assumptions.
+Evaluated across \textbf{five heterogeneous frozen-FM cascades} spanning \textbf{16,175 visual inspection images} (MVTec AD 15 categories, VisA 12 categories: DINOv2-Small 224px $\to$ DINOv2-Base 448px), \textbf{2,035 synchronized 3-modal industrial scans} (ICLR 2025 MulSen-AD 15 categories: 2D RGB $\to$ 2D RGB + Thermal Infrared + 3D Laser Point Cloud, boosting I-AUROC from $88.59\% \to 97.46\%$, $p=0.034$), and \textbf{1.41M multivariate sensor rows} (SMD 28 machines: Z-Score $\to$ Granite TTM-r2 and Granite TTM-r2 $\to$ MOMENT-1-small), LACE improves disagreement prediction AUROC over scalar margin on \textbf{4 of 5 cascades} by up to \textbf{$+12.83\%$p} ($0.9667$ vs.\ $0.8384$, $p=2\times 10^{-6}$ on SMD; \textbf{$+8.06\%$p}, $0.9462$ vs.\ $0.8656$, $p=2\times 10^{-6}$ on cross-modal MulSen-AD; $+2.31\%$p on VisA; $+2.06\%$p on TTM$\to$MOMENT), cuts Stage-2 calls by up to \textbf{$-24.2\%$p} on SMD ($\epsilon=1\%$) and \textbf{$-13.6\%$p} on cross-modal MulSen-AD ($\epsilon=5\%$, $p=9\times 10^{-5}$, 82.1\% 3D+IR scans skipped), rescues chronological drift violations where static LTT fails ($8.17\% \to 4.75\%$ at $\epsilon=5\%$), and reduces measured uncached RTX 5080 end-to-end latency by \textbf{22.4\%--72.8\%}.
+\end{abstract}
+
+\section{Introduction}
+Frozen Foundation Models---such as DINOv2~\citep{oquab2024dinov2} for industrial surface inspection and Granite TTM~\citep{ekambaram2024ttm} or MOMENT~\citep{goswami2024moment} for multivariate telemetry---deliver strong zero-fine-tuning anomaly detection on MVTec AD~\citep{bergmann2019mvtec}, VisA~\citep{zou2022visa}, and SMD~\citep{su2019smd}. However, high-accuracy frozen inference is expensive: moving from DINOv2-Small ($224\text{px}$, $22\text{M}$ parameters) to DINOv2-Base ($448\text{px}$, $86\text{M}$ parameters, $4\times$ token density) increases per-image GPU latency by $2.4\times$, while running MOMENT-1-small on SMD is $44.5\times$ slower than Granite TTM-r2 ($3{,}265$ vs.\ $72\text{ ms}$ per machine).
+
+Model cascades~\citep{fisch2021efficient,chen2023frugalgpt} promise to invoke expensive models only on hard inputs, yet standard cascades fail in unsupervised industrial AD for three fundamental reasons:
+\begin{enumerate}
+    \item \textbf{Zero Anomaly Labels.} Supervised routers train on ground-truth errors $\mathbb{1}[\hat{y}_1(x) \neq Y]$, which are unobserved in unsupervised AD where normal training data contains zero defects.
+    \item \textbf{Suboptimality of Scalar Margins.} A natural label-free fallback defers whenever Stage-1's scalar score lies near its decision boundary ($|z_1(x) - \theta_1| \le w$). However, two inputs with identical scalar margins can exhibit radically different disagreement probabilities: diffuse lighting noise spread uniformly across patches rarely flips under $448\text{px}$ zoom-in, whereas a single sharp patch peak at the $224\text{px}$ Nyquist limit frequently explodes when re-evaluated at $448\text{px}$.
+    \item \textbf{Non-Stationary Distribution Drift.} Offline conformal guarantees~\citep{angelopoulos2021ltt,angelopoulos2024crc} assume exchangeability between calibration and deployment streams. In real factories and server clusters, lighting shifts and temporal load drift violate static calibration thresholds.
+\end{enumerate}
+
+\paragraph{Our Unified Solution: LACE.}
+We propose \textbf{LACE}, a single, modality-agnostic cascade algorithm that solves all three limitations simultaneously without touching FM weights or anomaly labels:
+\begin{itemize}
+    \item \textbf{Self-Supervised Structural Disagreement Estimation (Section~\ref{sec:eta}).} Using \emph{only} Stage-1's already-computed structural signature $\psi_1(x)$ (spatial concentration, patch entropy, local gradients for vision; channel peak ratio, burstiness, high-frequency energy for time series) and unlabeled $(f_1, f_2)$ decision disagreements $Z_i = \mathbb{1}[\hat{y}_1(x_i) \neq \hat{y}_2(x_i)]$, LACE estimates $\hat{\eta}(\psi_1(x)) = \widehat{\mathbb{P}}(Z=1 \mid \psi_1(x))$. Theorem~\ref{thm:np} proves that thresholding $\eta^*(\psi_1(x))$ is Neyman-Pearson compute-optimal.
+    \item \textbf{Zero-Bonferroni Offline Calibration (Section~\ref{sec:fst}).} Applying 1D Fixed-Sequence Learn-Then-Test~\citep{angelopoulos2021ltt} to $\hat{\eta}(\psi_1(x))$ guarantees $\mathbb{P}(R(\hat{\tau}) \le \epsilon) \ge 1-\delta$ with zero multiplicity penalty (Theorem~\ref{thm:fst}).
+    \item \textbf{Quantile-Space Sparse-Audit Online Control (Section~\ref{sec:online}).} Under arbitrary drift, LACE audits early exits with small probability $p_0$, forms Horvitz-Thompson~\citep{horvitz1952generalization} unbiased disagreement estimates $\tilde{Z}_t$, and updates a smooth running deferral quantile $q_t \in [0,1]$, guaranteeing $O(T^{-1/2})$ long-run agreement control with \emph{no} i.i.d.\ assumption (Theorem~\ref{thm:online}).
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Cascaded Inference and Risk Control.} Cascaded inference accelerates deep models by routing easy inputs through lightweight stages~\citep{fisch2021efficient,chen2023frugalgpt}. Distribution-free calibration via Learn-Then-Test~\citep{angelopoulos2021ltt} and Conformal Risk Control~\citep{angelopoulos2024crc} controls expected test loss, while Adaptive Conformal Inference (ACI)~\citep{gibbs2021aci} handles streaming shift for coverage. Unlike prior cascades requiring labeled supervision or assuming dense label feedback at every step, LACE operates with \textbf{zero anomaly labels} by targeting Stage-1/Stage-2 decision agreement, learns \emph{structural} conditional disagreement probabilities $\hat{\eta}(\psi_1)$, and adapts online under \emph{bandit/sparse-audit} feedback where Stage-2 outputs are unobserved on un-audited early exits.
+
+\paragraph{Frozen Foundation Models for Industrial AD.} In visual AD, PatchCore~\citep{roth2022patchcore} and AnomalyDINO~\citep{damm2025anomalydino} leverage frozen patch memory banks on MVTec AD~\citep{bergmann2019mvtec} and VisA~\citep{zou2022visa}. In multivariate time-series AD on SMD~\citep{su2019smd}, TSB-AD~\citep{liu2024tsbad} and \citet{kim2022towards} highlight the need for leak-free evaluation beyond PA-F1, while MOMENT~\citep{goswami2024moment} and Granite TTM~\citep{ekambaram2024ttm} provide frozen zero-shot backbones. LACE treats any frozen pair $(f_1, f_2)$ strictly as fixed black-box experts and isolates the algorithmic gain of the cascade policy itself.
+
+\section{The LACE Framework}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+Let $f_1, f_2$ be two frozen anomaly detectors with inference costs $c_1 \ll c_2$ and continuous anomaly scores $s_1(x), s_2(x) \in \mathbb{R}$. Strictly using held-out normal calibration data (zero anomaly labels), both scores are standardized to $z_j(x) = (s_j(x) - \mu_j)/\sigma_j$ with normal-calibrated thresholds $\theta_j$ at target false-alarm rate $\alpha$ (we fix $\alpha=0.05$), yielding binary decisions $\hat{y}_j(x) = \mathbb{1}[z_j(x) \ge \theta_j]$.
+
+A deferral policy $\pi: \mathcal{X} \to \{0,1\}$ invokes Stage-2 iff $\pi(x)=1$, producing cascaded decision $\hat{y}_{\text{casc}}^\pi(x) = \pi(x)\hat{y}_2(x) + (1-\pi(x))\hat{y}_1(x)$. Let $Z(x) = \mathbb{1}[\hat{y}_1(x) \neq \hat{y}_2(x)]$ denote decision disagreement. Our objective is to minimize expected Stage-2 compute subject to controlling disagreement risk at target $\epsilon \in (0,1)$:
+\begin{equation}
+\label{eq:opt}
+\min_{\pi} \; \mathbb{E}[\pi(X)] \quad \text{s.t.} \quad R(\pi) \triangleq \mathbb{P}\!\bigl(\pi(X)=0 \land Z(X)=1\bigr) \le \epsilon.
+\end{equation}
+Crucially, $Z(x)$ requires \textbf{no ground-truth anomaly labels $Y$}: running both $f_1$ and $f_2$ on an unlabeled calibration stream $\{X_i\}$ directly reveals $Z_i = \mathbb{1}[\hat{y}_1(X_i) \neq \hat{y}_2(X_i)]$.
+
+\subsection{Self-Supervised Structural Disagreement Estimator}
+\label{sec:eta}
+
+When Stage-1 evaluates $x$, it produces not only the scalar score $z_1(x)$ but also rich internal geometry at zero additional FM cost: a 2D patch distance grid $D_1(x) \in \mathbb{R}^{H\times W}$ in vision, or a multivariate window matrix $W_1(x) \in \mathbb{R}^{L\times C}$ in time series. We summarize this geometry into a compact 12-dimensional structural signature $\psi_1(x)$:
+\begin{itemize}
+    \item \textbf{Vision $\psi_1(x)$}: $z_1$, signed/unsigned margin $(z_1-\theta_1, |z_1-\theta_1|)$, normal conformal $p$-value, peak patch distance, top-3 excess over median, peak-to-median ratio, top-1/top-5 ratio, tail spread, outlier patch fraction ($>\text{med}+2.5\,\text{MAD}$), normalized spatial softmax entropy, and maximum 2D finite-difference gradient.
+    \item \textbf{Time-Series $\psi_1(x)$}: $z_1$, signed/unsigned margin, normal conformal $p$-value, channel peak-to-median RMS ratio, top-1/top-3 channel ratio, channel energy entropy, temporal burst ratio ($\max/\text{med}$), temporal score std, high-frequency first-difference energy, maximum jump, and half-window trend shift.
+\end{itemize}
+Given an unlabeled fitting split $\mathcal{D}_{\text{fit}} = \{(\psi_1(X_i), Z_i)\}_{i=1}^{n_1}$, LACE trains a regularized self-supervised probabilistic classifier $\hat{\eta}(\psi_1(x)) \approx \eta^*(\psi_1(x)) \triangleq \mathbb{P}(Z=1 \mid \psi_1(x))$ (an ensemble of quadratic $\ell_2$-regularized logistic regression and shallow depth-3 gradient-boosted trees).
+
+\begin{theorem}[Neyman-Pearson Compute Optimality]
+\label{thm:np}
+Let $\eta^*(x) = \mathbb{P}(Z=1 \mid \psi_1(x))$. Among all $\psi_1$-measurable deferral rules $\pi$ satisfying $R(\pi) \le \epsilon$, the threshold rule $\pi^*(x) = \mathbb{1}[\eta^*(x) > \tau^*]$ (with tie-breaking at $\tau^*$ so $R(\pi^*)=\epsilon$) achieves the strictly minimum expected Stage-2 call rate $\mathbb{E}[\pi(X)]$. Furthermore, for any plug-in estimator $\hat{\eta}$ calibrated to $R(\hat{\pi}) = \epsilon$, the excess Stage-2 call rate satisfies
+\begin{equation}
+\mathbb{E}[\hat{\pi}(X)] - \mathbb{E}[\pi^*(X)] \;\le\; \frac{1}{\tau^*} \, \mathbb{E}\!\bigl[\,|\hat{\eta}(X) - \eta^*(X)|\,\bigr].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Observe that $R(\pi) = \mathbb{E}[(1-\pi(X))\eta^*(X)] = \mathbb{E}[\eta^*(X)] - \mathbb{E}[\pi(X)\eta^*(X)]$. Minimizing $\mathbb{E}[\pi(X)]$ subject to $\mathbb{E}[\pi(X)\eta^*(X)] \ge \mathbb{E}[\eta^*(X)] - \epsilon$ is a continuous knapsack (Neyman-Pearson) program with constant unit cost $1$ and marginal disagreement reduction $\eta^*(x)$ per deferred sample; its optimal solution is $\pi^*(x) = \mathbb{1}[\eta^*(x) > \tau^*]$ with Lagrange multiplier $\lambda^* = 1/\tau^*$. For any feasible $\hat{\pi}$ with $R(\hat{\pi}) = R(\pi^*) = \epsilon$, Lagrangian optimality gives $\mathbb{E}[\hat{\pi}] - \mathbb{E}[\pi^*] = \frac{1}{\tau^*}\mathbb{E}[(\pi^* - \hat{\pi})(\eta^* - \tau^*)]$. On the event $\hat{\pi}=1, \pi^*=0$ we have $\hat{\eta} > \hat{\tau}$ and $\eta^* \le \tau^*$, while on $\hat{\pi}=0, \pi^*=1$ we have $\hat{\eta} \le \hat{\tau}$ and $\eta^* > \tau^*$; summing both regions bounds the excess compute by $\frac{1}{\tau^*}\mathbb{E}[|\hat{\eta}(X) - \eta^*(X)|]$.
+\end{proof}
+
+Because any scalar-margin rule $\pi_{\text{marg}}(x) = \mathbb{1}[|z_1(x)-\theta_1| \le w]$ is a strict subset of $\psi_1$-measurable rules, Theorem~\ref{thm:np} guarantees that accurate estimation of $\eta^*(\psi_1)$ strictly lowers Stage-2 compute whenever structural descriptors carry signal beyond $|z_1-\theta_1|$.
+
+\subsection{Offline 1D Fixed-Sequence LTT Calibration}
+\label{sec:fst}
+On a disjoint unlabeled calibration split $\mathcal{D}_{\text{cal}} = \{(\psi_1(X_i), Z_i)\}_{i=1}^{n_2}$, LACE evaluates an ascending grid of candidate thresholds $-\infty = \tau_1 < \tau_2 < \dots < \tau_G$ on $\hat{\eta}(\psi_1(x))$ (decreasing call rate). For each $\tau_g$, let $K(\tau_g) = \sum_{i=1}^{n_2} \mathbb{1}[\hat{\eta}_i \le \tau_g \land Z_i=1]$ and compute the exact Clopper-Pearson upper bound $\widehat{U}(\tau_g) = \mathrm{Beta}^{-1}(1-\delta; K(\tau_g)+1, n_2 - K(\tau_g))$. Scanning $g=1,2,\dots$ in fixed order and selecting the largest index $g^*$ such that $\widehat{U}(\tau_j) \le \epsilon$ for all $j \le g^*$ (stopping at the first failure) yields $\hat{\tau} = \tau_{g^*}$.
+
+\begin{theorem}[Zero-Bonferroni Finite-Sample Agreement]
+\label{thm:fst}
+If $\mathcal{D}_{\text{cal}} \cup \{X_{\text{test}}\}$ are exchangeable draws from $\mathcal{P}$ independent of $\hat{\eta}$, then $\hat{\tau}$ satisfies $\mathbb{P}(R(\hat{\tau}) \le \epsilon) \ge 1-\delta$ with zero Bonferroni penalty over $G$.
+\end{theorem}
+\begin{proof}
+Because $R(\tau) = \mathbb{P}(\hat{\eta}(X) \le \tau \land Z=1)$ is monotonically non-decreasing in $\tau$, the unsafe set $\{g : R(\tau_g) > \epsilon\}$ is a contiguous suffix $\{g_0, \dots, G\}$. Fixed-sequence testing halts before testing any $g > g_0$, so a family-wise error occurs iff $\widehat{U}(\tau_{g_0}) \le \epsilon$, which has probability $\le \delta$ by exact Clopper-Pearson validity.
+\end{proof}
+
+\subsection{Quantile-Space Sparse-Audit Online Control}
+\label{sec:online}
+When deployment streams experience non-stationary drift (e.g., camera darkening or server regime shift), offline calibration violates Theorem~\ref{thm:fst}. Updating a raw probability threshold $\tau_t$ directly causes severe sawtooth oscillations because $\hat{\eta}(x)$ is heavily concentrated near $0$. Instead, LACE maintains a smooth \textbf{running deferral-quantile parameter} $q_t \in [0,1]$ over a sliding buffer $\mathcal{W}_t$ of the last $W=400$ scores $\hat{\eta}(x)$, setting $\tau_t = \mathrm{Quantile}(\mathcal{W}_t, 1-q_t)$ so that a $\Delta q$ adjustment smoothly shifts the deferral rate by $\Delta q$.
+
+At each step $t=1,\dots,T$:
+\begin{enumerate}
+    \item If $\hat{\eta}(x_t) > \tau_t$: defer to Stage-2 ($\tilde{Z}_t = 0$, realized disagreement $D_t = 0$).
+    \item Otherwise (early exit candidate): draw audit Bernoulli $A_t \sim \mathrm{Bernoulli}(p_0)$ (with small $p_0 = 0.05$). If $A_t=1$, call Stage-2, output $\hat{y}_2(x_t)$ ($D_t=0$), and compute the Horvitz-Thompson unbiased disagreement estimator $\tilde{Z}_t = \frac{1}{p_0}\mathbb{1}[\hat{y}_1(x_t) \neq \hat{y}_2(x_t)]$; if $A_t=0$, exit early with $\hat{y}_1(x_t)$ ($D_t = \mathbb{1}[\hat{y}_1(x_t) \neq \hat{y}_2(x_t)]$, $\tilde{Z}_t = 0$).
+    \item Update $q_{t+1} = \mathrm{clip}\!\bigl(q_t + \gamma(\tilde{Z}_t - \epsilon),\; 0,\; 1\bigr)$ with smooth step size $\gamma$ satisfying $\gamma/p_0 \ll 1$ ($\gamma=0.004, p_0=0.05 \Rightarrow \gamma/p_0 = 0.08$).
+\end{enumerate}
+
+\begin{theorem}[Distribution-Free Online Agreement under Arbitrary Shift]
+\label{thm:online}
+For \emph{any} arbitrary (even adversarial) sequence $\{(x_t, \hat{y}_{1,t}, \hat{y}_{2,t})\}_{t=1}^T$, the quantile-space sparse-audit recursion guarantees that the realized disagreement rate $D_t = \mathbb{1}[\text{early exit} \land A_t=0 \land Z_t=1]$ satisfies, with probability at least $1-\delta$,
+\begin{equation}
+\frac{1}{T}\sum_{t=1}^T D_t \;\le\; (1-p_0)\epsilon + \frac{1-p_0}{\gamma T} + \frac{1}{p_0}\sqrt{\frac{2\ln(2/\delta)}{T}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\mathcal{F}_{t-1}$ be the filtration up to step $t-1$, and let $E_t = \mathbb{1}[\hat{\eta}(x_t) \le \tau_t]$ be $\mathcal{F}_{t-1}$-measurable. Conditioned on $\mathcal{F}_{t-1}$, $\mathbb{E}[\tilde{Z}_t \mid \mathcal{F}_{t-1}] = E_t Z_t$ while $\mathbb{E}[D_t \mid \mathcal{F}_{t-1}] = (1-p_0) E_t Z_t$, so $M_t \triangleq D_t - (1-p_0)\tilde{Z}_t$ is a bounded martingale difference sequence with $|M_t| \le 1/p_0$. Because $q_t \in [0,1]$ and clipping at $q_{t+1}=1$ only decreases $q_{t+1}-q_t$ relative to $\gamma(\tilde{Z}_t-\epsilon)$ while clipping at $0$ increases it, we obtain $\frac{1}{T}\sum_{t=1}^T (\tilde{Z}_t - \epsilon) \le \frac{1}{\gamma T}$ whenever $q_t$ does not remain pinned at $1$ (and on steps where $q_t=1$, $E_t=0 \Rightarrow D_t = \tilde{Z}_t = 0 \le \epsilon$). Applying Azuma-Hoeffding to $\sum_{t=1}^T M_t$ yields the $O(T^{-1/2})$ high-probability bound without any stationarity or i.i.d.\ assumption.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:online} strictly bounds decision disagreement against Stage-2, \emph{not} false-negative rate against unseen anomalies when Stage-2 itself errs.
+\end{remark}
+
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate LACE unchanged across \textbf{five heterogeneous frozen-FM cascades} spanning single-modality vision, true 3-sensor cross-modal inspection, and multivariate time-series telemetry on a single NVIDIA RTX 5080 (peak Vision VRAM 1.77 GB):
+\begin{enumerate}
+    \item \textbf{MVTec AD (15 categories, 5,354 imgs)}: \texttt{DINOv2-Small} ($224\text{px}, 22\text{M}$) $\to$ \texttt{DINOv2-Base} ($448\text{px}, 86\text{M}$, sharp L8+L12 Greedy Coreset; Stage-1/2 I-AUROC $97.2\% \to 98.9\%$).
+    \item \textbf{VisA (12 categories, 10,821 imgs)}: \texttt{DINOv2-Small} ($224\text{px}$) $\to$ \texttt{DINOv2-Base} ($448\text{px}$; Stage-1/2 I-AUROC $91.9\% \to 95.6\%$).
+    \item \textbf{MulSen-AD Cross-Modal 3-Sensor~\citep{li2025mulsenad} (ICLR 2025, 15 categories, 2,035 paired RGB+IR+3D scans)}: \textbf{Stage-1} = 2D RGB only (\texttt{DINOv2-Small} 224px, I-AUROC $88.59\%$); \textbf{Stage-2} = full 3-modal fusion of 2D RGB (448px, $90.45\%$) + Thermal Infrared ($94.61\%$) + 3D Laser Point Cloud (\texttt{.stl} orthographic Z-depth and surface-normal rendering, $74.44\%$), reaching \textbf{97.46\%} mean I-AUROC ($+8.87\%$p vs.\ RGB Stage-1, Wilcoxon $p=0.034$; 10/15 categories at $100\%$).
+    \item \textbf{SMD-28 Pair A (28 servers, 1.41M rows)}: Raw Z-Score Deviation $\to$ Frozen \texttt{Granite TTM-r2} Hybrid (strictly leak-free \texttt{train\_cal} standardization).
+    \item \textbf{SMD-28 Pair B (28 servers, 1.41M rows)}: Frozen \texttt{Granite TTM-r2} Hybrid ($72\text{ ms}$) $\to$ Frozen \texttt{MOMENT-1-small} Hybrid ($3{,}265\text{ ms}$, $44.5\times$ slower).
+\end{enumerate}
+
+\paragraph{Fairness Protocol.} In offline H1 evaluations (20 random splits), LACE uses 40\% unlabeled data to fit $\hat{\eta}$, 30\% disjoint data for 1D FST-LTT, and 30\% held-out test. To avoid disadvantaging baselines, Scalar-Margin, Conformal $p$-value, and 2D Bonferroni receive the \textbf{full 70\%} calibration pool ($2.3\times$ more calibration samples than LACE's 30\% LTT split!).
+
+\subsection{H1: Self-Supervised Structural Estimation vs.\ Baselines}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{H1: Disagreement Prediction AUROC (20 Splits, Mean $\pm$ Std).} Self-supervised $\hat{\eta}(\psi_1)$ significantly outperforms scalar margin $|z_1-\theta_1|$ and normal conformal $p$-values on \textbf{4 of 5 cascades}, including cross-modal MulSen-AD ($+8.06\%$p).}
+\label{tab:h1_dispred}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Cascade Pair & Conformal $p$ & Scalar Margin & \textbf{LACE $\hat{\eta}(\psi_1)$} & Wilcoxon $p$ \\
+\midrule
+MVTec-15 (ViT-S$\to$B448)    & 45.13 & \textbf{90.86} & 89.97 $\pm$ 1.21 & 0.0020 \\
+VisA-12 (ViT-S$\to$B448)     & 56.92 & 78.65 & \textbf{80.96 $\pm$ 1.37} & \textbf{0.000004} \\
+\textbf{MulSen-AD (RGB$\to$3-Mod)} & 16.83 & 86.56 & \textbf{94.62 $\pm$ 2.42} & \textbf{0.000002} \\
+SMD-28 (Dev$\to$TTM-r2)      & 91.62 & 83.84 & \textbf{96.67 $\pm$ 0.35} & \textbf{0.000002} \\
+SMD-28 (TTM$\to$MOMENT-1)    & 70.04 & 90.96 & \textbf{93.02 $\pm$ 1.63} & \textbf{0.000105} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{H1: Stage-2 Call Rate (\%) and Guarantee Pass Rate (\%) at Matched Target Risk $\epsilon$ (20 Random Splits, $\delta=0.05$).} Lower call rate is better. Even with $2.3\times$ smaller LTT calibration split than baselines (30\% vs.\ 70\%), LACE slashes Stage-2 calls by up to $-24.2\%$p on SMD Pair A and $-13.6\%$p on cross-modal MulSen-AD (RGB$\to$RGB+IR+3D).}
+\label{tab:h1_calls}
+\begin{tabular}{llccccccc}
+\toprule
+Cascade Pair & $\epsilon$ & \textbf{LACE Calls} & LACE Dis. & LACE Pass & Margin Calls & Conf.\ Calls & 2D-Bonf Calls & $\Delta$ vs.\ Margin ($p$) \\
+\midrule
+\multirow{3}{*}{SMD-28 (Dev$\to$TTM)}
+ & 1\% & \textbf{23.0\%} & 0.54\% & 100\% & 47.2\% & 38.6\% & 55.3\% & \textbf{$-$24.2\%p} ($<10^{-5}$) \\
+ & 3\% & \textbf{11.4\%} & 1.97\% & 100\% & 28.5\% & 21.4\% & 32.8\% & \textbf{$-$17.1\%p} ($<10^{-5}$) \\
+ & 5\% & \textbf{7.7\%}  & 3.14\% & 100\% & 17.9\% & 13.8\% & 21.7\% & \textbf{$-$10.2\%p} ($<10^{-5}$) \\
+\midrule
+\multirow{2}{*}{\textbf{MulSen-AD (RGB$\to$3-Mod)}}
+ & 3\% & \textbf{31.7\%} & 1.06\% & 100\% & 37.8\% & 95.5\% & 47.1\% & \textbf{$-$6.1\%p} ($0.029$) \\
+ & 5\% & \textbf{17.9\%} & 2.29\% & 95\%  & 31.5\% & 92.8\% & 38.8\% & \textbf{$-$13.6\%p} ($9\times 10^{-5}$) \\
+\midrule
+\multirow{2}{*}{VisA-12 (ViT-S$\to$B448)}
+ & 1\% & \textbf{77.1\%} & 0.45\% & 95\%  & 79.8\% & 89.7\% & 86.3\% & \textbf{$-$2.8\%p} ($0.038$) \\
+ & 5\% & \textbf{42.5\%} & 3.59\% & 95\%  & 43.8\% & 62.7\% & 50.5\% & $-$1.3\%p ($0.263$) \\
+\midrule
+\multirow{2}{*}{MVTec-15 (ViT-S$\to$B448)}
+ & 1\% & 38.7\% & 0.29\% & 95\%  & \textbf{35.1\%} & 91.1\% & 42.1\% & $+$3.6\%p ($9\times 10^{-5}$) \\
+ & 5\% & 14.6\% & 3.10\% & 95\%  & \textbf{10.0\%} & 73.8\% & 15.2\% & $+$4.6\%p ($2\times 10^{-4}$) \\
+\midrule
+\multirow{2}{*}{SMD-28 (TTM$\to$MOMENT)}
+ & 2\% & \textbf{17.8\%} & 0.83\% & 90\%  & 19.0\% & 65.2\% & 24.4\% & $-$1.2\%p ($0.100$) \\
+ & 5\% & 6.8\%  & 2.67\% & 95\%  & \textbf{4.0\%}  & 49.5\% & 8.1\%  & $+$2.8\%p ($0.002$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/lace_fig1_h1_dispred_calls.pdf}
+\caption{\textbf{H1 Results across 5 Cascades.} (a) Self-supervised $\hat{\eta}(\psi_1)$ outperforms scalar margin and conformal $p$-values on VisA-12 ($+2.3\%$p), cross-modal MulSen-AD ($+8.1\%$p), SMD Pair A ($+12.8\%$p), and SMD Pair B ($+2.1\%$p). (b) Stage-2 call rate vs.\ target risk $\epsilon$ showing LACE slashing Stage-2 calls by $-24.2\%$p on SMD Pair A and $-13.6\%$p on cross-modal MulSen-AD.}
+\label{fig:h1}
+\end{figure*}
+
+Table~\ref{tab:h1_dispred}, Table~\ref{tab:h1_calls}, and Figure~\ref{fig:h1} confirm Theorem~\ref{thm:np} and reveal a crisp, honest sample-complexity boundary:
+\begin{itemize}
+    \item \textbf{Where structural signal is rich (SMD Pair A, Cross-Modal MulSen-AD, \& VisA-12)}: LACE boosts disagreement AUROC from $83.84\% \to \mathbf{96.67\%}$ ($p=2\times 10^{-6}$) on SMD Pair A, from $86.56\% \to \mathbf{94.62\%}$ ($p=2\times 10^{-6}$) on cross-modal MulSen-AD (predicting from 2D RGB alone whether adding IR+3D will flip the decision!), and from $78.65\% \to \mathbf{80.96\%}$ ($p=4\times 10^{-6}$) on VisA-12. At $\epsilon=1\%$ on SMD Pair A, LACE cuts Granite TTM-r2 calls in half ($47.2\% \to \mathbf{23.0\%}$, $-24.2\%$p, $p<10^{-5}$, \textbf{100\% pass rate}); at $\epsilon=5\%$ on MulSen-AD, LACE cuts 3-modal calls from $31.5\% \to \mathbf{17.9\%}$ ($-13.6\%$p, $p=9\times 10^{-5}$, \textbf{82.1\% of 3D+IR scans skipped}).
+    \item \textbf{Sample-splitting regime boundary (MVTec-15 \& SMD Pair B)}: On MVTec-15, Stage-1 (DINOv2-Small) already agrees with Stage-2 on $\sim 94\%$ of images, leaving only $\sim 40$ disagreement positives in \texttt{cal\_fit}; similarly, SMD Pair B has only $1{,}400$ total 512-step chunks (420 in LACE's LTT split vs.\ 980 in Margin's), and MulSen-AD has $n_{\text{ltt}}=193$ where exact Clopper-Pearson makes $\epsilon=1\%$ mathematically unattainable ($1-0.05^{1/193}=1.54\% > 1\%$). When calibration splits are tiny, Clopper-Pearson sample-splitting overhead trades off against parameter-free full-pool margin.
+\end{itemize}
+
+\subsection{H2: Online Sparse-Audit Control under Non-Stationary Drift}
+
+We construct three realistic drift streams: (i) \textbf{Vision progressive lighting/noise drift} (Clean $\to$ Moderate $0.72\times$ brightness/$1.30\times$ contrast/$\sigma=8$ noise $\to$ Severe $0.52\times$ brightness/$1.55\times$ contrast/$\sigma=16$ noise, calibrated strictly on Clean); (ii) \textbf{MulSen-AD physically invariant cross-modal drift}, where visible RGB darkens/degrades while Thermal IR and 3D Laser remain physically unaffected by visible light; and (iii) \textbf{SMD true chronological streaming} (unshuffled first 35\% calibration $\to$ remaining 65\% chronological deployment).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/lace_fig2_h2_guarantees_drift.pdf}
+\caption{\textbf{H2 Guarantee \& Drift Control across All 5 Cascades.} (a) Offline 1D FST-LTT keeps held-out disagreement strictly below $\epsilon$ across all 5 cascades. (b) On SMD Pair A chronological server drift ($\epsilon=5\%$), Static Offline LTT fails ($8.17\%$ disagreement), whereas quantile-space LACE-Online restores $4.75\% \le 5\%$ while skipping 81.6\% of Stage-2 calls.}
+\label{fig:h2}
+\end{figure*}
+
+Figure~\ref{fig:h2} verifies Theorem~\ref{thm:fst} and Theorem~\ref{thm:online}. On SMD Pair A chronological drift at $\epsilon=5\%$, \textbf{Static Offline LTT breaks down with 8.17\% realized disagreement} (violating $\epsilon=5\%$), whereas \textbf{LACE-Online restores 4.75\% ($\le 5\%$)} while still skipping \textbf{81.6\%} of Granite TTM-r2 calls. On Vision progressive drift and MulSen-AD cross-modal RGB shift, LACE-Online satisfies every target $\epsilon \in \{2\%,3\%,5\%\}$ (MVTec: $1.89\%/1.86\%/4.68\%$ with $74\%$--$86\%$ savings; VisA: $1.57\%/2.82\%/3.96\%$ with $36\%$--$52\%$ savings; MulSen-AD: $0.23\%/0.24\%/0.65\%$ with $67.8\%$--$86.7\%$ 3D+IR savings).
+
+\subsection{H3: Real Uncached RTX 5080 End-to-End Latency}
+
+To ensure latency gains are real rather than simulated from cached features, we execute selective Stage-2 batches directly on RTX 5080---including real binary \texttt{.stl} 3D point-cloud parsing and rendering on MulSen-AD (Figure~\ref{fig:h3}). LACE reduces actual wall-clock latency by \textbf{30.5\%} on MVTec-15 ($14.95 \to 10.61\text{ ms/img}$), \textbf{22.4\%} on VisA-12 ($16.99 \to 13.35\text{ ms/img}$), \textbf{48.7\%} on cross-modal MulSen-AD ($34.24 \to 17.24\text{ ms/sample}$, vs.\ $7.15\text{ ms}$ RGB Stage-1), \textbf{68.4\%} on SMD Pair A ($72.43 \to 24.15\text{ ms/machine}$), and \textbf{72.8\%} on SMD Pair B ($3{,}265.0 \to 901.0\text{ ms/machine}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/lace_fig3_h3_real_latency.pdf}
+\caption{\textbf{MulSen-AD 3-Modal Complementarity \& H3 Real Latency.} (a) Frozen 3-modal fusion (RGB+IR+3D) reaches 97.46\% I-AUROC across 15 MulSen-AD categories ($+8.87\%$p vs.\ RGB Stage-1). (b) Actual uncached RTX 5080 wall-clock speedup across all 5 cascades ($-22.4\%$ to $-72.8\%$).}
+\label{fig:h3}
+\end{figure}
+
+\section{Limitations and Discussion}
+We highlight three honest boundaries of LACE: (1) \textbf{Small-positive sample-splitting tradeoff}: when Stage-1 and Stage-2 already agree on $>94\%$ of samples in a small calibration pool (e.g., MVTec-15), splitting data to train $\hat{\eta}(\psi_1)$ incurs a finite-sample Clopper-Pearson penalty relative to parameter-free scalar margin; cross-fitted or adaptive sample-allocation extensions are promising future work. (2) \textbf{Disagreement vs.\ accuracy}: label-free control guarantees agreement with $f_2$, not immunity to errors shared by both $f_1$ and $f_2$. (3) \textbf{Transient lag under sudden step-drift}: on SMD Pair A chronological drift at tight $\epsilon=2\%$, LACE-Online's $p_0=0.05$ sparse audit exhibits modest finite-horizon lag ($3.23\%$ realized vs.\ $2\%$ target) before converging at larger $T$, reflecting the $O(T^{-1/2}/p_0)$ variance-cost tradeoff in Theorem~\ref{thm:online}.
+
+\section{Conclusion}
+We introduced \textbf{LACE}, a single unified framework for label-free, disagreement-aware cascading of frozen Foundation Models in unsupervised industrial anomaly detection. By combining self-supervised structural disagreement estimation (Theorem~\ref{thm:np}), zero-Bonferroni 1D Fixed-Sequence LTT (Theorem~\ref{thm:fst}), and quantile-space sparse-audit Horvitz-Thompson online control (Theorem~\ref{thm:online}), LACE achieves substantial Stage-2 call reductions and real RTX 5080 speedups ($-22.4\%$ to $-72.8\%$) across 16,175 visual inspection images and 1.41M multivariate sensor rows without a single anomaly label or FM fine-tuning step.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

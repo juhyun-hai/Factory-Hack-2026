@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-02T01:31:46.772950+00:00",
+  "mudestreda_iclr": {
+    "n_samples": 512,
+    "n_tools": 10,
+    "stages": {
+      "s0_baseline_vision_squashed": {
+        "label": "Phase 1 Baseline A: Vision Only (Squashed DINOv2)",
+        "overall_accuracy": 0.6074,
+        "overall_macro_f1": 0.5912,
+        "tool_mean_acc": 0.6012,
+        "tool_std_acc": 0.1414,
+        "dulled_auroc": 0.7522,
+        "avg_fm_calls": 1.0
+      },
+      "s0_baseline_ts_ttm": {
+        "label": "Phase 1 Baseline B: Time-Series Only (Granite TTM)",
+        "overall_accuracy": 0.5801,
+        "overall_macro_f1": 0.5691,
+        "tool_mean_acc": 0.5721,
+        "tool_std_acc": 0.1024,
+        "dulled_auroc": 0.7543,
+        "avg_fm_calls": 1.0
+      },
+      "s0_baseline_fixed_fusion": {
+        "label": "Phase 1 Baseline C: Fixed Fusion (DINOv2 + TTM)",
+        "overall_accuracy": 0.625,
+        "overall_macro_f1": 0.6086,
+        "tool_mean_acc": 0.6149,
+        "tool_std_acc": 0.1395,
+        "dulled_auroc": 0.7849,
+        "avg_fm_calls": 2.0
+      },
+      "s1_multicrop_plus_spec_fusion": {
+        "label": "Stage 1: + Aspect Multi-Crop DINOv2 + 2D Spectral (Single-Sample)",
+        "overall_accuracy": 0.6484,
+        "overall_macro_f1": 0.6341,
+        "tool_mean_acc": 0.6438,
+        "tool_std_acc": 0.1425,
+        "dulled_auroc": 0.8421,
+        "avg_fm_calls": 2.0
+      },
+      "s2_causal_r1_vision_only": {
+        "label": "Stage 2a: + Causal Ride-1 Baseline Centering (Vision Only)",
+        "overall_accuracy": 0.6113,
+        "overall_macro_f1": 0.5966,
+        "tool_mean_acc": 0.6085,
+        "tool_std_acc": 0.1302,
+        "dulled_auroc": 0.8401,
+        "avg_fm_calls": 1.0
+      },
+      "s2_causal_r1_ts_only": {
+        "label": "Stage 2b: + Causal Ride-1 Baseline Centering (TS+Spec Only)",
+        "overall_accuracy": 0.666,
+        "overall_macro_f1": 0.6537,
+        "tool_mean_acc": 0.6599,
+        "tool_std_acc": 0.1762,
+        "dulled_auroc": 0.8884,
+        "avg_fm_calls": 1.0
+      },
+      "s2_causal_r1_multimodal": {
+        "label": "Stage 2: + Causal Ride-1 Baseline Centering (Multimodal, Single-Sample)",
+        "overall_accuracy": 0.6895,
+        "overall_macro_f1": 0.675,
+        "tool_mean_acc": 0.6833,
+        "tool_std_acc": 0.1165,
+        "dulled_auroc": 0.8754,
+        "avg_fm_calls": 2.0
+      },
+      "s3_same_ride_4blade_agg": {
+        "label": "Stage 3: + Same-Ride 4-Blade Evidence Aggregation",
+        "overall_accuracy": 0.6953,
+        "overall_macro_f1": 0.6759,
+        "tool_mean_acc": 0.6882,
+        "tool_std_acc": 0.1614,
+        "dulled_auroc": 0.888,
+        "avg_fm_calls": 2.0
+      },
+      "s4_causal_monotonic_hmm_full": {
+        "label": "Stage 4 (Ours Full): + Causal Monotonic Wear HMM (No Future Leakage)",
+        "overall_accuracy": 0.6953,
+        "overall_macro_f1": 0.6768,
+        "tool_mean_acc": 0.6876,
+        "tool_std_acc": 0.163,
+        "dulled_auroc": 0.888,
+        "avg_fm_calls": 2.0
+      },
+      "s5_ours_adaptive_escalation": {
+        "label": "Stage 5 (Ours Adaptive): Ride-1 Aligned Selective Escalation + HMM",
+        "overall_accuracy": 0.6953,
+        "overall_macro_f1": 0.6741,
+        "tool_mean_acc": 0.6843,
+        "tool_std_acc": 0.1665,
+        "dulled_auroc": 0.8953,
+        "avg_fm_calls": 1.664
+      },
+      "s5_ablation_random_escalation": {
+        "label": "Ablation: Random Escalation at Matched Budget + HMM",
+        "overall_accuracy": 0.6875,
+        "overall_macro_f1": 0.6731,
+        "tool_mean_acc": 0.679,
+        "tool_std_acc": 0.1557,
+        "dulled_auroc": 0.895,
+        "avg_fm_calls": 1.664
+      }
+    },
+    "statistical_tests": {
+      "ours_full_vs_s0_baseline_vision_squashed": {
+        "baseline_only_wins": 32,
+        "ours_only_wins": 77,
+        "p_value": 1.9e-05,
+        "wilcoxon_10tool_f1_p": 0.275391
+      },
+      "ours_full_vs_s0_baseline_ts_ttm": {
+        "baseline_only_wins": 40,
+        "ours_only_wins": 99,
+        "p_value": 1e-06,
+        "wilcoxon_10tool_f1_p": 0.064453
+      },
+      "ours_full_vs_s0_baseline_fixed_fusion": {
+        "baseline_only_wins": 33,
+        "ours_only_wins": 69,
+        "p_value": 0.000469,
+        "wilcoxon_10tool_f1_p": 0.232422
+      },
+      "ours_full_vs_s2_causal_r1_vision_only": {
+        "baseline_only_wins": 27,
+        "ours_only_wins": 70,
+        "p_value": 1.5e-05,
+        "wilcoxon_10tool_f1_p": 0.492188
+      },
+      "ours_full_vs_s2_causal_r1_ts_only": {
+        "baseline_only_wins": 34,
+        "ours_only_wins": 49,
+        "p_value": 0.123853,
+        "wilcoxon_10tool_f1_p": 0.431641
+      },
+      "ours_adaptive_vs_random_escalation": {
+        "baseline_only_wins": 12,
+        "ours_only_wins": 16,
+        "p_value": 0.571588
+      }
+    }
+  },
+  "ai4i2020_iclr": {
+    "signal_property_gate": {
+      "mudestreda_lag1_autocorr": 0.9663,
+      "ai4i_lag1_autocorr": 0.0054,
+      "threshold": 0.4,
+      "ai4i_routed_modality": "tabular_fm (TabICLv2)",
+      "mudestreda_routed_modality": "time_series_fm (Granite TTM + Chronos)"
+    },
+    "n_test_full": 2000,
+    "n_test_balanced": 132,
+    "methods": {
+      "wrong_routing_ts_ttm_only": {
+        "label": "Wrong Routing: Time-Series FM (Granite TTM on Tabular)",
+        "balanced_5mode_acc": 0.2143,
+        "balanced_5mode_macro_f1": 0.174,
+        "full_2000_failure_auroc": 0.878
+      },
+      "wrong_routing_log_bge_only": {
+        "label": "Wrong Routing: Text/Log FM (BGE on Raw Numeric Strings)",
+        "balanced_5mode_acc": 0.1429,
+        "balanced_5mode_macro_f1": 0.105,
+        "full_2000_failure_auroc": 0.406
+      },
+      "wrong_routing_chronos_only": {
+        "label": "Wrong Routing: Probabilistic TS FM (Chronos-Bolt)",
+        "balanced_5mode_acc": null,
+        "balanced_5mode_macro_f1": null,
+        "full_2000_failure_auroc": 0.45
+      },
+      "linear_baseline_logreg": {
+        "label": "Classical Baseline: Linear LogisticRegression (Raw 6 Feats)",
+        "full_2000_acc": 0.852,
+        "full_2000_macro_f1": 0.4592,
+        "full_2000_failure_auroc": 0.9801,
+        "balanced_5mode_acc": 0.9015,
+        "balanced_5mode_macro_f1": 0.8806
+      },
+      "ours_property_routed_tabicl_v2": {
+        "label": "Ours (Property Gate -> Frozen Tabular FM TabICLv2, 0 Fine-Tuning)",
+        "full_2000_acc": 0.981,
+        "full_2000_macro_f1": 0.6888,
+        "full_2000_failure_auroc": 0.9899,
+        "balanced_5mode_acc": 0.9242,
+        "balanced_5mode_macro_f1": 0.7815
+      }
+    },
+    "mcnemar_tabicl_vs_linear": {
+      "baseline_only_wins": 10,
+      "ours_only_wins": 268,
+      "p_value": 0.0
+    }
+  },
+  "mvtec_metal_nut_iclr": {
+    "n_test": 60,
+    "methods": {
+      "phase1_global_dinov2": {
+        "label": "Phase 1 Baseline: Global CLS DINOv2 One-Class",
+        "binary_auroc": 0.863,
+        "binary_acc": 0.6833,
+        "five_class_acc": 0.0
+      },
+      "phase1_clip_zeroshot": {
+        "label": "Phase 1 Baseline: CLIP ViT-B/32 Zero-Shot",
+        "binary_auroc": 0.75,
+        "binary_acc": 0.2167,
+        "five_class_acc": 0.2
+      },
+      "ours_dinov2_patchcore_only": {
+        "label": "Ours Step 1: Frozen DINOv2 PatchCore Memory Bank (0 defect labels)",
+        "binary_auroc": 1.0,
+        "binary_acc": 1.0,
+        "five_class_acc": null
+      },
+      "ours_patchcore_plus_siglip2_global": {
+        "label": "Ours Step 2 (0-Shot): PatchCore \u00d7 SigLIP-2 Global",
+        "binary_auroc": 1.0,
+        "binary_acc": 1.0,
+        "five_class_acc": 0.4833,
+        "five_class_f1": 0.4015
+      },
+      "ours_patchcore_plus_siglip2_zoomin": {
+        "label": "Ours Step 3 (0-Shot): PatchCore \u00d7 Agentic Crop Zoom-in SigLIP-2",
+        "binary_auroc": 1.0,
+        "binary_acc": 1.0,
+        "five_class_acc": 0.7667,
+        "five_class_f1": 0.7628
+      }
+    },
+    "few_shot_adaptation_curve": {
+      "1_shot": {
+        "mean_5class_acc": 0.8891,
+        "std_5class_acc": 0.056,
+        "mean_5class_f1": 0.8892
+      },
+      "2_shot": {
+        "mean_5class_acc": 0.92,
+        "std_5class_acc": 0.041,
+        "mean_5class_f1": 0.9184
+      },
+      "3_shot": {
+        "mean_5class_acc": 0.9467,
+        "std_5class_acc": 0.0204,
+        "mean_5class_f1": 0.9457
+      }
+    }
+  }
+}

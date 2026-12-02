@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-02T04:41:25.687402+00:00",
+  "experiment": "Main-Track Paper SMD Suite: Same-Protocol MOMENT-1-small vs Granite TTM-r2 + Pooled 1D FST-LTT",
+  "summary_table": {
+    "moment1_zero_shot": {
+      "auroc_mean": 0.804,
+      "auroc_std": 0.1247,
+      "auprc_mean": 0.3041,
+      "vus_pr_mean": 0.4623,
+      "vus_pr_std": 0.1699,
+      "cal_f1_mean": 0.2674
+    },
+    "moment1_hybrid_leakfree": {
+      "auroc_mean": 0.8328,
+      "auroc_std": 0.1105,
+      "auprc_mean": 0.4114,
+      "vus_pr_mean": 0.5301,
+      "vus_pr_std": 0.19,
+      "cal_f1_mean": 0.2655
+    },
+    "ttm_zero_shot": {
+      "auroc_mean": 0.8086,
+      "auroc_std": 0.1121,
+      "auprc_mean": 0.3455,
+      "vus_pr_mean": 0.4643,
+      "vus_pr_std": 0.151,
+      "cal_f1_mean": 0.2993
+    },
+    "ttm_hybrid_leakfree": {
+      "auroc_mean": 0.8371,
+      "auroc_std": 0.1056,
+      "auprc_mean": 0.4246,
+      "vus_pr_mean": 0.5212,
+      "vus_pr_std": 0.1823,
+      "cal_f1_mean": 0.3079
+    }
+  },
+  "gpu_ms_p50_moment1": 3214.33,
+  "gpu_ms_p50_ttm": 72.32,
+  "wilcoxon_ttm_hybrid_vs_moment1_p": 0.02805,
+  "wilcoxon_moment_hybrid_vs_moment1_p": 0.053377,
+  "pooled_fst_ltt_20trials": {
+    "n_pooled_windows": 7387,
+    "n_cal_per_trial": 3693,
+    "n_trials": 20,
+    "eps_0.01": {
+      "fst_call_rate_mean": 0.4868,
+      "fst_savings_pct": 51.3,
+      "fst_disagreement_mean": 0.0055,
+      "fst_guarantee_pass_rate": 0.95,
+      "fst_cascade_auroc_mean": 0.8184,
+      "bonf2d_call_rate_mean": 0.5534
+    },
+    "eps_0.02": {
+      "fst_call_rate_mean": 0.3689,
+      "fst_savings_pct": 63.1,
+      "fst_disagreement_mean": 0.0151,
+      "fst_guarantee_pass_rate": 0.95,
+      "fst_cascade_auroc_mean": 0.8166,
+      "bonf2d_call_rate_mean": 0.419
+    },
+    "eps_0.03": {
+      "fst_call_rate_mean": 0.2864,
+      "fst_savings_pct": 71.4,
+      "fst_disagreement_mean": 0.0246,
+      "fst_guarantee_pass_rate": 1.0,
+      "fst_cascade_auroc_mean": 0.8195,
+      "bonf2d_call_rate_mean": 0.3276
+    },
+    "eps_0.05": {
+      "fst_call_rate_mean": 0.1818,
+      "fst_savings_pct": 81.8,
+      "fst_disagreement_mean": 0.0424,
+      "fst_guarantee_pass_rate": 1.0,
+      "fst_cascade_auroc_mean": 0.8159,
+      "bonf2d_call_rate_mean": 0.2173
+    }
+  },
+  "runtime_sec": 136.3
+}

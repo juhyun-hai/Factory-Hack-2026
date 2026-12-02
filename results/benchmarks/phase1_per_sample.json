@@ -1,0 +1,3053 @@
+[
+  {
+    "sample_id": "T10R1B1",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 1,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9984,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9941,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9963,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9984,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9963,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R1B2",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 1,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9424,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9877,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.5185,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.5833,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.5833,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R1B3",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 1,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.8348,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9749,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9049,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.8348,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.929,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R1B4",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 1,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.868,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9749,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.553,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.6516,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.6516,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R2B1",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 2,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9988,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9447,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9718,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9988,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9761,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R2B2",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 2,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9816,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6497,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.6605,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9816,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.8515,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R2B3",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 2,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.89,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.945,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9617,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R2B4",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 2,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.89,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.945,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9617,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R3B1",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 3,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9982,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9912,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9947,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9982,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9948,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R3B2",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 3,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9891,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9977,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9934,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9891,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9935,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R3B3",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 3,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.875,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9375,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9616,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R3B4",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 3,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.875,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9375,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9616,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R4B1",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 4,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9923,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.6058,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.799,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9923,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9482,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R4B2",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 4,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9919,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.6566,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.8242,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9919,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9248,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R4B3",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 4,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9995,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9147,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9571,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9995,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9688,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R4B4",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 4,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9147,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9573,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9692,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R5B1",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 5,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9994,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9222,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9608,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9994,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9699,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R5B2",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 5,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.9632,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9816,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.984,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R5B3",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 5,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9809,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.6202,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.8005,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9809,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9408,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R5B4",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 5,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9999,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.6202,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.81,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9999,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9626,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R6B1",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 6,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.3874,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.8148,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.6011,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.7393,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.7393,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R6B2",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 6,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9996,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.8311,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.9154,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9996,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9497,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R6B3",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 6,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9749,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6648,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.6286,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9749,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.8666,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R6B4",
+    "ground_truth": "Sharp",
+    "blade_image_label": "Sharp",
+    "ride_id": 6,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9999,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6648,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.6411,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9999,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9043,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R7B1",
+    "ground_truth": "Used",
+    "blade_image_label": "Sharp",
+    "ride_id": 7,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9641,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.7699,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.4884,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.6869,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.6869,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R7B2",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 7,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.9184,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.6999,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.564,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.9184,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.7824,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R7B3",
+    "ground_truth": "Used",
+    "blade_image_label": "Sharp",
+    "ride_id": 7,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.8638,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.4858,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.6748,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.8638,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.805,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R7B4",
+    "ground_truth": "Used",
+    "blade_image_label": "Sharp",
+    "ride_id": 7,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.876,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.4858,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.6809,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.876,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.8178,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R8B1",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 8,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.6809,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.4245,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.5528,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.5843,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.5843,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R8B2",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 8,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.7947,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.865,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.8298,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.7947,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.8311,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R8B3",
+    "ground_truth": "Used",
+    "blade_image_label": "Sharp",
+    "ride_id": 8,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.8318,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.525,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.5115,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.7082,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.7082,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R8B4",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 8,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.9873,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.525,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Sharp",
+      "conf": 0.7561,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Sharp",
+      "conf": 0.9873,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Sharp",
+      "conf": 0.9496,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R9B1",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 9,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.7428,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Sharp",
+      "conf": 0.4595,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.5705,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.6371,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.6371,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R9B2",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 9,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.888,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.8921,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.8901,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.8902,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.8902,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R9B3",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 9,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.7478,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.8336,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.4492,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.5567,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.5567,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R9B4",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 9,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.5217,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.8336,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.6777,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.73,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.73,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R10B1",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 10,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.95,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6501,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.8,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.95,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.9176,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R10B2",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 10,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.9525,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.7384,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.5886,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.9525,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.775,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R10B3",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 10,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.7089,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.771,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.4555,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.5591,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.5591,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R10B4",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 10,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Sharp",
+      "conf": 0.6275,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.771,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.5538,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.6125,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.6125,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R11B1",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 11,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.7034,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.6717,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.4837,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.5579,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.5579,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R11B2",
+    "ground_truth": "Used",
+    "blade_image_label": "Dulled",
+    "ride_id": 11,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Used",
+      "conf": 0.9402,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.7607,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.5351,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Used",
+      "conf": 0.9402,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Used",
+      "conf": 0.7484,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R11B3",
+    "ground_truth": "Used",
+    "blade_image_label": "Used",
+    "ride_id": 11,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.999,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.5564,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.7138,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.9125,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.9125,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R11B4",
+    "ground_truth": "Used",
+    "blade_image_label": "Dulled",
+    "ride_id": 11,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.6939,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.5564,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.5612,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.5748,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": false
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.5748,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    }
+  },
+  {
+    "sample_id": "T10R12B1",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Used",
+    "ride_id": 12,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.8013,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.7497,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Used",
+      "conf": 0.4698,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.5694,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.5694,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R12B2",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 12,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.5159,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.4813,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.4986,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.5063,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.5063,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R12B3",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 12,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9888,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6011,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.6917,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.8731,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.8731,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R12B4",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 12,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9585,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6011,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.6766,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.8286,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.8286,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R13B1",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 13,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9984,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.606,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.8022,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.9644,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.9644,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R13B2",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 13,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9801,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6124,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.5965,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.9155,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.9155,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R13B3",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 13,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 1.0,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6584,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.6335,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.9175,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.9175,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R13B4",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 13,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.6965,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.6584,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.4818,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.5669,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.5669,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R14B1",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 14,
+    "blade_id": 1,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9998,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.3954,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.6445,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.947,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.947,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R14B2",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 14,
+    "blade_id": 2,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9997,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Used",
+      "conf": 0.4689,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": false
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.6988,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.955,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.955,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R14B3",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 14,
+    "blade_id": 3,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9949,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.459,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.7269,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.9535,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.9535,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  },
+  {
+    "sample_id": "T10R14B4",
+    "ground_truth": "Dulled",
+    "blade_image_label": "Dulled",
+    "ride_id": 14,
+    "blade_id": 4,
+    "baseline_a_vision_only": {
+      "pred": "Dulled",
+      "conf": 0.9993,
+      "fms_called": [
+        "vision_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_b_ts_only": {
+      "pred": "Dulled",
+      "conf": 0.459,
+      "fms_called": [
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "baseline_c_fixed_fusion": {
+      "pred": "Dulled",
+      "conf": 0.7291,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    },
+    "exp_d_agent_adaptive": {
+      "pred": "Dulled",
+      "conf": 0.959,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": true,
+      "correct": true
+    },
+    "exp_d_agent_multimodal": {
+      "pred": "Dulled",
+      "conf": 0.959,
+      "fms_called": [
+        "vision_fm",
+        "ts_fm"
+      ],
+      "escalated": false,
+      "correct": true
+    }
+  }
+]

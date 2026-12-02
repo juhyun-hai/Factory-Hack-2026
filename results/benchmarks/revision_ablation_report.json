@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-12-02T01:18:46.075742+00:00",
+  "mudestreda_10fold_loto": {
+    "n_samples": 512,
+    "n_folds_tools": 10,
+    "methods": {
+      "vision_dinov2_only": {
+        "label": "Baseline A: Vision FM Only (DINOv2)",
+        "overall_accuracy": 0.6113,
+        "overall_macro_f1": 0.5964,
+        "tool_mean_acc": 0.6049,
+        "tool_std_acc": 0.1471,
+        "tool_mean_f1": 0.5648,
+        "tool_std_f1": 0.1526,
+        "dulled_auroc": 0.7806,
+        "avg_fm_calls": 1.0,
+        "per_tool_acc": [
+          0.5,
+          0.3929,
+          0.4231,
+          0.45,
+          0.6667,
+          0.6,
+          0.75,
+          0.8077,
+          0.6731,
+          0.7857
+        ]
+      },
+      "vision_clip_zeroshot_only": {
+        "label": "Ablation: Zero-Shot CLIP Only",
+        "overall_accuracy": 0.3281,
+        "overall_macro_f1": 0.1647,
+        "tool_mean_acc": 0.3221,
+        "tool_std_acc": 0.1105,
+        "tool_mean_f1": 0.1586,
+        "tool_std_f1": 0.0462,
+        "dulled_auroc": 0.6759,
+        "avg_fm_calls": 1.0,
+        "per_tool_acc": [
+          0.4,
+          0.3571,
+          0.1538,
+          0.1,
+          0.25,
+          0.4,
+          0.3571,
+          0.3846,
+          0.4615,
+          0.3571
+        ]
+      },
+      "ts_granite_ttm_only": {
+        "label": "Baseline B: Time-Series FM Only (Granite TTM)",
+        "overall_accuracy": 0.5586,
+        "overall_macro_f1": 0.5465,
+        "tool_mean_acc": 0.5501,
+        "tool_std_acc": 0.1018,
+        "tool_mean_f1": 0.517,
+        "tool_std_f1": 0.1177,
+        "dulled_auroc": 0.7683,
+        "avg_fm_calls": 1.0,
+        "per_tool_acc": [
+          0.375,
+          0.625,
+          0.4808,
+          0.425,
+          0.5,
+          0.55,
+          0.5536,
+          0.6731,
+          0.7115,
+          0.6071
+        ]
+      },
+      "ablation_wrong_fm_clip_plus_ttm": {
+        "label": "Ablation: Wrong Vision FM (CLIP + TTM)",
+        "overall_accuracy": 0.4473,
+        "overall_macro_f1": 0.377,
+        "tool_mean_acc": 0.4436,
+        "tool_std_acc": 0.0872,
+        "tool_mean_f1": 0.3467,
+        "tool_std_f1": 0.0661,
+        "dulled_auroc": 0.782,
+        "avg_fm_calls": 2.0,
+        "per_tool_acc": [
+          0.45,
+          0.4107,
+          0.25,
+          0.375,
+          0.375,
+          0.5,
+          0.5179,
+          0.5577,
+          0.5,
+          0.5
+        ]
+      },
+      "fixed_equal_fusion": {
+        "label": "Baseline C: Fixed Equal Fusion (0.5 / 0.5)",
+        "overall_accuracy": 0.6133,
+        "overall_macro_f1": 0.5971,
+        "tool_mean_acc": 0.6075,
+        "tool_std_acc": 0.1192,
+        "tool_mean_f1": 0.57,
+        "tool_std_f1": 0.125,
+        "dulled_auroc": 0.8147,
+        "avg_fm_calls": 2.0,
+        "per_tool_acc": [
+          0.575,
+          0.5179,
+          0.4423,
+          0.425,
+          0.625,
+          0.6,
+          0.625,
+          0.7692,
+          0.6923,
+          0.8036
+        ]
+      },
+      "oof_calibrated_unc_fusion_ours": {
+        "label": "Ours (Full): OOF-Calibrated Uncertainty Fusion",
+        "overall_accuracy": 0.6172,
+        "overall_macro_f1": 0.6012,
+        "tool_mean_acc": 0.612,
+        "tool_std_acc": 0.1183,
+        "tool_mean_f1": 0.5751,
+        "tool_std_f1": 0.1226,
+        "dulled_auroc": 0.8034,
+        "avg_fm_calls": 2.0,
+        "per_tool_acc": [
+          0.575,
+          0.5179,
+          0.4423,
+          0.45,
+          0.625,
+          0.6,
+          0.625,
+          0.7885,
+          0.6923,
+          0.8036
+        ]
+      },
+      "adaptive_ood_escalation_ours": {
+        "label": "Ours (Adaptive): OOD + Entropy Escalation",
+        "overall_accuracy": 0.6172,
+        "overall_macro_f1": 0.6012,
+        "tool_mean_acc": 0.612,
+        "tool_std_acc": 0.1183,
+        "tool_mean_f1": 0.5751,
+        "tool_std_f1": 0.1226,
+        "dulled_auroc": 0.8042,
+        "avg_fm_calls": 1.9,
+        "per_tool_acc": [
+          0.575,
+          0.5179,
+          0.4423,
+          0.45,
+          0.625,
+          0.6,
+          0.625,
+          0.7885,
+          0.6923,
+          0.8036
+        ]
+      },
+      "ablation_random_escalation_matched_budget": {
+        "label": "Ablation: Random Escalation (Same Budget)",
+        "overall_accuracy": 0.6113,
+        "overall_macro_f1": 0.5952,
+        "tool_mean_acc": 0.6046,
+        "tool_std_acc": 0.1233,
+        "tool_mean_f1": 0.5696,
+        "tool_std_f1": 0.1295,
+        "dulled_auroc": 0.7955,
+        "avg_fm_calls": 1.9,
+        "per_tool_acc": [
+          0.525,
+          0.5,
+          0.4615,
+          0.425,
+          0.625,
+          0.6,
+          0.625,
+          0.7885,
+          0.6923,
+          0.8036
+        ]
+      }
+    },
+    "statistical_tests": {
+      "ours_full_vs_vision_dinov2_only": {
+        "a_only_wins": 42,
+        "b_only_wins": 45,
+        "p_value": 0.83037,
+        "wilcoxon_10tool_f1_p": 0.8457
+      },
+      "ours_full_vs_ts_granite_ttm_only": {
+        "a_only_wins": 29,
+        "b_only_wins": 59,
+        "p_value": 0.00182,
+        "wilcoxon_10tool_f1_p": 0.13086
+      },
+      "ours_full_vs_fixed_equal_fusion": {
+        "a_only_wins": 0,
+        "b_only_wins": 2,
+        "p_value": 0.5,
+        "wilcoxon_10tool_f1_p": 0.5
+      },
+      "ours_full_vs_ablation_wrong_fm_clip_plus_ttm": {
+        "a_only_wins": 89,
+        "b_only_wins": 176,
+        "p_value": 0.0,
+        "wilcoxon_10tool_f1_p": 0.00195
+      },
+      "ours_adaptive_vs_random_escalation_same_budget": {
+        "a_only_wins": 1,
+        "b_only_wins": 4,
+        "p_value": 0.375
+      }
+    }
+  },
+  "ai4i2020_ablation": {
+    "n_test": 42,
+    "classes": [
+      "Normal",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF"
+    ],
+    "methods": {
+      "ts_ttm_only": {
+        "label": "TS FM Only (IBM Granite TTM-r2)",
+        "accuracy": 0.2143,
+        "macro_f1": 0.1745,
+        "failure_auroc": 0.8781,
+        "avg_fm_calls": 1
+      },
+      "log_bge_only": {
+        "label": "Log FM Only (BGE-Small Retrieval)",
+        "accuracy": 0.1429,
+        "macro_f1": 0.1048,
+        "failure_auroc": 0.4062,
+        "avg_fm_calls": 1
+      },
+      "fixed_fusion": {
+        "label": "Fixed Equal Fusion (TTM + BGE)",
+        "accuracy": 0.1667,
+        "macro_f1": 0.1369,
+        "failure_auroc": 0.7219,
+        "avg_fm_calls": 2
+      },
+      "agent_unc_fusion": {
+        "label": "Agent Uncertainty-Weighted (TTM + BGE + Chronos)",
+        "accuracy": 0.1667,
+        "macro_f1": 0.1386,
+        "failure_auroc": 0.5875,
+        "avg_fm_calls": 3
+      },
+      "chronos_anomaly_only": {
+        "label": "Chronos-Bolt Zero-Shot Anomaly Only (Binary)",
+        "accuracy": null,
+        "macro_f1": null,
+        "failure_auroc": 0.45,
+        "avg_fm_calls": 1
+      }
+    }
+  },
+  "mvtec_metal_nut_ablation": {
+    "n_test": 60,
+    "classes": [
+      "good",
+      "bent",
+      "color",
+      "flip",
+      "scratch"
+    ],
+    "methods": {
+      "dinov2_oneclass_only": {
+        "label": "Vision FM 1 Only: DINOv2 One-Class Anomaly (Binary)",
+        "binary_anomaly_auroc": 0.8628,
+        "binary_accuracy": 0.6833,
+        "five_class_accuracy": null,
+        "five_class_macro_f1": null,
+        "avg_fm_calls": 1
+      },
+      "clip_zeroshot_only": {
+        "label": "Vision FM 2 Only: CLIP Zero-Shot (5-Class)",
+        "binary_anomaly_auroc": 0.75,
+        "binary_accuracy": 0.2167,
+        "five_class_accuracy": 0.2,
+        "five_class_macro_f1": 0.0676,
+        "avg_fm_calls": 1
+      },
+      "fixed_fusion": {
+        "label": "Fixed Fusion: DINOv2 + CLIP (Uniform)",
+        "binary_anomaly_auroc": 0.8681,
+        "binary_accuracy": 0.4333,
+        "five_class_accuracy": 0.2,
+        "five_class_macro_f1": 0.0828,
+        "avg_fm_calls": 2
+      },
+      "hierarchical_agent_fusion": {
+        "label": "Agent Hierarchical Fusion (DINOv2 Anomaly \u00d7 CLIP Defect)",
+        "binary_anomaly_auroc": 0.8594,
+        "binary_accuracy": 0.65,
+        "five_class_accuracy": 0.2833,
+        "five_class_macro_f1": 0.1822,
+        "avg_fm_calls": 2
+      }
+    }
+  }
+}
