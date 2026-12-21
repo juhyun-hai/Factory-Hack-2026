@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { api, connectRunWebSocket } from './api/client'
+import { AgenticAblationStudio } from './components/AgenticAblationStudio'
 import { HistoryDrawer } from './components/HistoryDrawer'
 import { InspectorPanel } from './components/InspectorPanel'
 import { Toolbar } from './components/Toolbar'
@@ -17,6 +18,7 @@ import type {
 } from './types/workflow'
 
 export const App: React.FC = () => {
+  const [studioMode, setStudioMode] = useState<'agentic_ablation' | 'legacy_5fm'>('agentic_ablation')
   const [datasets, setDatasets] = useState<DatasetInfo[]>([])
   const [presets, setPresets] = useState<PresetScenario[]>([])
   const [activePresetId, setActivePresetId] = useState<string | null>(null)
@@ -269,74 +271,149 @@ export const App: React.FC = () => {
 
   return (
     <div className="studio-shell">
-      <Toolbar
-        datasets={datasets}
-        presets={presets}
-        activePresetId={activePresetId}
-        tasks={tasks}
-        samples={samples}
-        selectedDatasetId={selectedDatasetId}
-        selectedSampleId={selectedSampleId}
-        selectedTask={selectedTask}
-        selectedPolicy={selectedPolicy}
-        stepMode={stepMode}
-        useLlm={useLlm}
-        runStatus={currentRun?.status || 'idle'}
-        isReplaying={isReplaying}
-        canReplay={Boolean(currentRun && currentRun.events && currentRun.events.length > 0)}
-        onSelectPreset={handleSelectPreset}
-        onChangeDataset={setSelectedDatasetId}
-        onChangeSample={setSelectedSampleId}
-        onChangeTask={setSelectedTask}
-        onChangePolicy={setSelectedPolicy}
-        onToggleStepMode={() => setStepMode((s) => !s)}
-        onToggleLlm={() => setUseLlm((v) => !v)}
-        onRun={handleRun}
-        onStep={() => handleControl('step')}
-        onPause={() => handleControl('pause')}
-        onResume={() => handleControl('resume')}
-        onReplay={handleReplay}
-        onOpenHistory={() => {
-          refreshHistory()
-          setHistoryOpen(true)
+      {/* Top Workspace Mode Switcher */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '6px 16px',
+          background: '#0b0e16',
+          borderBottom: '1px solid #2a3245',
         }}
-      />
-
-      {errorBanner && (
-        <div
-          style={{
-            background: '#450a0a',
-            color: '#fecaca',
-            padding: '6px 16px',
-            fontSize: 12,
-            borderBottom: '1px solid #991b1b',
-            display: 'flex',
-            justifyContent: 'space-between',
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ fontWeight: 800, fontSize: 13.5, color: '#f8fafc', letterSpacing: '-0.02em' }}>
+            Factory Hack 2026 · Multi-Modal Agentic AD Studio
+          </span>
+          <div style={{ display: 'flex', gap: 4, marginLeft: 10 }}>
+            <button
+              type="button"
+              onClick={() => setStudioMode('agentic_ablation')}
+              style={{
+                padding: '5px 12px',
+                borderRadius: 7,
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: 'pointer',
+                border: `1px solid ${studioMode === 'agentic_ablation' ? '#38bdf8' : '#2a3245'}`,
+                background: studioMode === 'agentic_ablation' ? '#172554' : '#161a23',
+                color: studioMode === 'agentic_ablation' ? '#7dd3fc' : '#94a3b8',
+              }}
+            >
+              ① 다중 데이터셋 파인튜닝 · LLM 자율 Ablation & 재학습 (핵심)
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode('legacy_5fm')}
+              style={{
+                padding: '5px 12px',
+                borderRadius: 7,
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: 'pointer',
+                border: `1px solid ${studioMode === 'legacy_5fm' ? '#a855f7' : '#2a3245'}`,
+                background: studioMode === 'legacy_5fm' ? '#2e1065' : '#161a23',
+                color: studioMode === 'legacy_5fm' ? '#e9d5ff' : '#94a3b8',
+              }}
+            >
+              ② 기존 5-FM 실시간 워크플로우 (Mudestreda · AI4I · MVTec)
+            </button>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="btn"
+          style={{ padding: '4px 10px', fontSize: 11.5 }}
+          onClick={() => {
+            refreshHistory()
+            setHistoryOpen(true)
           }}
         >
-          <span>{errorBanner}</span>
-          <button
-            type="button"
-            onClick={() => setErrorBanner(null)}
-            style={{ background: 'none', border: 'none', color: '#fecaca', cursor: 'pointer' }}
-          >
-            닫기
-          </button>
-        </div>
-      )}
+          전체 벤치마크 대시보드
+        </button>
+      </div>
 
-      <main className="studio-body">
-        <WorkflowCanvas
-          run={currentRun}
-          selectedNodeId={selectedNodeId}
-          onSelectNode={setSelectedNodeId}
+      {studioMode === 'agentic_ablation' ? (
+        <AgenticAblationStudio
+          data={largeScaleReport?.agentic_ablation || null}
+          onOpenFullBenchmarks={() => {
+            refreshHistory()
+            setHistoryOpen(true)
+          }}
         />
-        <InspectorPanel
-          run={currentRun}
-          selectedNodeId={selectedNodeId}
-          onSelectNode={setSelectedNodeId}
-        />
-      </main>
+      ) : (
+        <>
+          <Toolbar
+            datasets={datasets}
+            presets={presets}
+            activePresetId={activePresetId}
+            tasks={tasks}
+            samples={samples}
+            selectedDatasetId={selectedDatasetId}
+            selectedSampleId={selectedSampleId}
+            selectedTask={selectedTask}
+            selectedPolicy={selectedPolicy}
+            stepMode={stepMode}
+            useLlm={useLlm}
+            runStatus={currentRun?.status || 'idle'}
+            isReplaying={isReplaying}
+            canReplay={Boolean(currentRun && currentRun.events && currentRun.events.length > 0)}
+            onSelectPreset={handleSelectPreset}
+            onChangeDataset={setSelectedDatasetId}
+            onChangeSample={setSelectedSampleId}
+            onChangeTask={setSelectedTask}
+            onChangePolicy={setSelectedPolicy}
+            onToggleStepMode={() => setStepMode((s) => !s)}
+            onToggleLlm={() => setUseLlm((v) => !v)}
+            onRun={handleRun}
+            onStep={() => handleControl('step')}
+            onPause={() => handleControl('pause')}
+            onResume={() => handleControl('resume')}
+            onReplay={handleReplay}
+            onOpenHistory={() => {
+              refreshHistory()
+              setHistoryOpen(true)
+            }}
+          />
+
+          {errorBanner && (
+            <div
+              style={{
+                background: '#450a0a',
+                color: '#fecaca',
+                padding: '6px 16px',
+                fontSize: 12,
+                borderBottom: '1px solid #991b1b',
+                display: 'flex',
+                justifyContent: 'space-between',
+              }}
+            >
+              <span>{errorBanner}</span>
+              <button
+                type="button"
+                onClick={() => setErrorBanner(null)}
+                style={{ background: 'none', border: 'none', color: '#fecaca', cursor: 'pointer' }}
+              >
+                닫기
+              </button>
+            </div>
+          )}
+
+          <main className="studio-body">
+            <WorkflowCanvas
+              run={currentRun}
+              selectedNodeId={selectedNodeId}
+              onSelectNode={setSelectedNodeId}
+            />
+            <InspectorPanel
+              run={currentRun}
+              selectedNodeId={selectedNodeId}
+              onSelectNode={setSelectedNodeId}
+            />
+          </main>
+        </>
+      )}
 
       <HistoryDrawer
         open={historyOpen}
