@@ -12,9 +12,10 @@ __pycache__/
 # Large public datasets (downloaded reproducibly via scripts/README instructions)
 data/
 
-# Large local caches & interactive trace logs (keep lightweight results/benchmarks/*.json!)
+# Large local caches, adapter checkpoints & interactive trace logs (keep lightweight results/benchmarks/*.json & *.png!)
 results/feature_cache/
 results/runs/
+results/adapters/
 
 # Frontend dependencies & build outputs
 frontend/node_modules/

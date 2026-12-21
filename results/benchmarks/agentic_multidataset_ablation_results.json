@@ -1,0 +1,2549 @@
+{
+  "experiment": "Agentic Multi-Dataset Fine-Tuned FM + Per-Sample Weighting + Autonomous LLM Ablation & Retraining",
+  "timestamp_utc": "2026-12-21T02:47:22.810104+00:00",
+  "device": "cuda",
+  "llm_orchestrator": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_source_experts": 6,
+  "n_unseen_targets": 8,
+  "target_anomaly_labels_used": 0,
+  "adapter_training_logs": {
+    "mvtec_rgb": {
+      "expert_id": "mvtec_rgb",
+      "dataset_name": "MVTec AD",
+      "modality": "rgb",
+      "epochs": 40,
+      "init_loss": 0.8963,
+      "final_loss": 0.1076,
+      "learned_scale": 0.1521,
+      "n_source_normal_patches": 8000,
+      "n_source_anomaly_patches": 1280,
+      "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/mvtec_rgb.pt"
+    },
+    "visa_rgb": {
+      "expert_id": "visa_rgb",
+      "dataset_name": "VisA",
+      "modality": "rgb",
+      "epochs": 40,
+      "init_loss": 0.9496,
+      "final_loss": 0.1481,
+      "learned_scale": 0.1564,
+      "n_source_normal_patches": 8000,
+      "n_source_anomaly_patches": 1280,
+      "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/visa_rgb.pt"
+    },
+    "mulsen_src_rgb": {
+      "expert_id": "mulsen_src_rgb",
+      "dataset_name": "MulSen-AD Source RGB",
+      "modality": "rgb",
+      "epochs": 40,
+      "init_loss": 0.8789,
+      "final_loss": 0.0814,
+      "learned_scale": 0.1494,
+      "n_source_normal_patches": 8000,
+      "n_source_anomaly_patches": 1120,
+      "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/mulsen_src_rgb.pt"
+    },
+    "mudestreda_spec": {
+      "expert_id": "mudestreda_spec",
+      "dataset_name": "Mudestreda Force Spectrogram",
+      "modality": "rgb",
+      "epochs": 40,
+      "init_loss": 1.2507,
+      "final_loss": 0.8516,
+      "learned_scale": 0.8789,
+      "n_source_normal_patches": 8000,
+      "n_source_anomaly_patches": 640,
+      "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/mudestreda_spec.pt"
+    },
+    "mulsen_src_ir": {
+      "expert_id": "mulsen_src_ir",
+      "dataset_name": "MulSen-AD Source IR",
+      "modality": "ir",
+      "epochs": 40,
+      "init_loss": 0.9385,
+      "final_loss": 0.0934,
+      "learned_scale": 0.1402,
+      "n_source_normal_patches": 8000,
+      "n_source_anomaly_patches": 1120,
+      "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/mulsen_src_ir.pt"
+    },
+    "mulsen_src_3d": {
+      "expert_id": "mulsen_src_3d",
+      "dataset_name": "MulSen-AD Source 3D",
+      "modality": "3d",
+      "epochs": 40,
+      "init_loss": 0.9205,
+      "final_loss": 0.0928,
+      "learned_scale": 0.1542,
+      "n_source_normal_patches": 8000,
+      "n_source_anomaly_patches": 1120,
+      "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/mulsen_src_3d.pt"
+    }
+  },
+  "mean_solo_test_auroc": {
+    "mvtec_rgb": 0.8894,
+    "visa_rgb": 0.9131,
+    "mulsen_src_rgb": 0.8621,
+    "mudestreda_spec": 0.5451,
+    "mulsen_src_ir": 0.8643,
+    "mulsen_src_3d": 0.7642
+  },
+  "mean_before_ablation_auroc": 0.9238,
+  "mean_after_retrain_auroc": 0.9598,
+  "mean_gain_pp": 3.6,
+  "mean_final_weight_pct": {
+    "mvtec_rgb": 16.3,
+    "visa_rgb": 16.81,
+    "mulsen_src_rgb": 17.41,
+    "mudestreda_spec": 0.0,
+    "mulsen_src_ir": 18.73,
+    "mulsen_src_3d": 13.52,
+    "retrained_multi_rgb": 17.22
+  },
+  "prune_frequency_across_8_targets": {
+    "mudestreda_spec": 8
+  },
+  "per_target": {
+    "button_cell": {
+      "n_train_normal": 90,
+      "n_test": 41,
+      "solo_test_auroc": {
+        "mvtec_rgb": 1.0,
+        "visa_rgb": 0.8903,
+        "mulsen_src_rgb": 1.0,
+        "mudestreda_spec": 0.2581,
+        "mulsen_src_ir": 0.9258,
+        "mulsen_src_3d": 0.6355,
+        "retrained_multi_rgb": 1.0
+      },
+      "before_ablation_val_auroc": 0.7304,
+      "before_ablation_test_auroc": 0.9806,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.72,
+        "visa_rgb": 16.72,
+        "mulsen_src_rgb": 16.72,
+        "mudestreda_spec": 16.72,
+        "mulsen_src_ir": 16.89,
+        "mulsen_src_3d": 16.23
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.7614,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.72,
+          "visa_rgb": 16.72,
+          "mulsen_src_rgb": 16.72,
+          "mudestreda_spec": 16.72,
+          "mulsen_src_ir": 16.89,
+          "mulsen_src_3d": 16.23
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7301,
+            "domain_alignment": 0.7285,
+            "normal_stability": 0.2621,
+            "initial_weight_pct": 16.72,
+            "val_auroc_without_it": 0.7696,
+            "delta_when_removed": 0.0083,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.5994,
+            "domain_alignment": 0.6227,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.72,
+            "val_auroc_without_it": 0.7614,
+            "delta_when_removed": 0.0,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7017,
+            "domain_alignment": 0.874,
+            "normal_stability": 0.5753,
+            "initial_weight_pct": 16.72,
+            "val_auroc_without_it": 0.7676,
+            "delta_when_removed": 0.0062,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7642,
+            "domain_alignment": 0.2203,
+            "normal_stability": 0.4029,
+            "initial_weight_pct": 16.72,
+            "val_auroc_without_it": 0.7614,
+            "delta_when_removed": 0.0,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.8831,
+            "domain_alignment": 0.8238,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.89,
+            "val_auroc_without_it": 0.6012,
+            "delta_when_removed": -0.1601,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.5195,
+            "domain_alignment": 0.8573,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.23,
+            "val_auroc_without_it": 0.7417,
+            "delta_when_removed": -0.0196,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 2739.97,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mudestreda_spec\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mulsen_src_ir\",\n    \"mulsen_src_3d\"\n  ],\n  \"decision_summary\": \"The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (+0.0000) and no positive delta if removed (+0.0000). It will be pruned.\",\n  \"retrain_plan\": \"Retrain on the remaining expert datasets.\"\n}\n```",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (+0.0000) and no positive delta if removed (+0.0000). It will be pruned.",
+        "retrain_plan": "Retrain on the remaining expert datasets."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8885,
+        "final_loss": 0.1143,
+        "learned_scale": 0.1583,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_button_cell_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.7469,
+      "after_retrain_test_auroc": 1.0,
+      "test_auroc_gain_pp": 1.94,
+      "final_weight_pct": {
+        "mvtec_rgb": 13.87,
+        "visa_rgb": 16.59,
+        "mulsen_src_rgb": 16.63,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 24.21,
+        "mulsen_src_3d": 13.37,
+        "retrained_multi_rgb": 15.32
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 13.93,
+          "visa_rgb": 16.66,
+          "mulsen_src_rgb": 16.7,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 23.53,
+          "mulsen_src_3d": 13.78,
+          "retrained_multi_rgb": 15.39
+        },
+        {
+          "mvtec_rgb": 13.75,
+          "visa_rgb": 16.45,
+          "mulsen_src_rgb": 16.49,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 24.52,
+          "mulsen_src_3d": 13.61,
+          "retrained_multi_rgb": 15.19
+        },
+        {
+          "mvtec_rgb": 13.11,
+          "visa_rgb": 15.68,
+          "mulsen_src_rgb": 15.72,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 28.05,
+          "mulsen_src_3d": 12.97,
+          "retrained_multi_rgb": 14.48
+        },
+        {
+          "mvtec_rgb": 12.96,
+          "visa_rgb": 15.51,
+          "mulsen_src_rgb": 15.55,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 28.83,
+          "mulsen_src_3d": 12.83,
+          "retrained_multi_rgb": 14.32
+        },
+        {
+          "mvtec_rgb": 13.54,
+          "visa_rgb": 16.2,
+          "mulsen_src_rgb": 16.24,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 25.65,
+          "mulsen_src_3d": 13.4,
+          "retrained_multi_rgb": 14.96
+        },
+        {
+          "mvtec_rgb": 14.42,
+          "visa_rgb": 17.25,
+          "mulsen_src_rgb": 17.3,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 20.83,
+          "mulsen_src_3d": 14.27,
+          "retrained_multi_rgb": 15.93
+        },
+        {
+          "mvtec_rgb": 14.11,
+          "visa_rgb": 16.88,
+          "mulsen_src_rgb": 16.92,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 22.54,
+          "mulsen_src_3d": 13.96,
+          "retrained_multi_rgb": 15.59
+        },
+        {
+          "mvtec_rgb": 12.84,
+          "visa_rgb": 15.36,
+          "mulsen_src_rgb": 15.4,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 29.51,
+          "mulsen_src_3d": 12.71,
+          "retrained_multi_rgb": 14.18
+        },
+        {
+          "mvtec_rgb": 13.16,
+          "visa_rgb": 15.74,
+          "mulsen_src_rgb": 15.78,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 27.75,
+          "mulsen_src_3d": 13.03,
+          "retrained_multi_rgb": 14.54
+        },
+        {
+          "mvtec_rgb": 13.13,
+          "visa_rgb": 15.71,
+          "mulsen_src_rgb": 15.74,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 27.93,
+          "mulsen_src_3d": 12.99,
+          "retrained_multi_rgb": 14.5
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 11,
+          "verdict": "ANOMALY",
+          "fused_score": 8.167,
+          "weights_pct": {
+            "mvtec_rgb": 14.5,
+            "visa_rgb": 17.34,
+            "mulsen_src_rgb": 17.39,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 20.41,
+            "mulsen_src_3d": 14.35,
+            "retrained_multi_rgb": 16.01
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 12.0,
+            "visa_rgb": 3.388,
+            "mulsen_src_rgb": 12.0,
+            "mudestreda_spec": 1.864,
+            "mulsen_src_ir": 7.438,
+            "mulsen_src_3d": 2.187,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "mulsen_src_ir",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "['The analysis indicates that the button cell is anomalous based on the fused scores from multiple modalities.', \"The high fusion weights of 'mvtec_rgb' and 'visa_rgb' suggest these datasets/techniques have identified significant anomalies in the button cell.\"]",
+          "action": "Further investigation into the button cell data is recommended to understand the cause of the anomaly and take appropriate corrective actions.",
+          "llm_latency_ms": 2079.37,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 18,
+          "verdict": "NORMAL",
+          "fused_score": 0.75,
+          "weights_pct": {
+            "mvtec_rgb": 14.1,
+            "visa_rgb": 16.87,
+            "mulsen_src_rgb": 16.91,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 22.57,
+            "mulsen_src_3d": 13.96,
+            "retrained_multi_rgb": 15.58
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 1.166,
+            "visa_rgb": -0.691,
+            "mulsen_src_rgb": -0.35,
+            "mudestreda_spec": 12.0,
+            "mulsen_src_ir": 2.017,
+            "mulsen_src_3d": 0.018,
+            "retrained_multi_rgb": 0.818
+          },
+          "dominant_experts": [
+            "mulsen_src_ir",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "[\"The dataset 'mvtec_rgb' and 'visa_rgb' have high scores indicating anomalies.\", 'These scores suggest that the inspected object is not normal.']",
+          "action": "Further investigation or additional data may be required to confirm the status of the object.",
+          "llm_latency_ms": 1568.56,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "capsule": {
+      "n_train_normal": 64,
+      "n_test": 58,
+      "solo_test_auroc": {
+        "mvtec_rgb": 1.0,
+        "visa_rgb": 0.9979,
+        "mulsen_src_rgb": 0.9542,
+        "mudestreda_spec": 0.6792,
+        "mulsen_src_ir": 0.7688,
+        "mulsen_src_3d": 0.9573,
+        "retrained_multi_rgb": 0.9812
+      },
+      "before_ablation_val_auroc": 0.6758,
+      "before_ablation_test_auroc": 0.9979,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.56,
+        "visa_rgb": 16.3,
+        "mulsen_src_rgb": 16.26,
+        "mudestreda_spec": 17.21,
+        "mulsen_src_ir": 16.58,
+        "mulsen_src_3d": 17.08
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.6914,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.56,
+          "visa_rgb": 16.3,
+          "mulsen_src_rgb": 16.26,
+          "mudestreda_spec": 17.21,
+          "mulsen_src_ir": 16.58,
+          "mulsen_src_3d": 17.08
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8229,
+            "domain_alignment": 0.7918,
+            "normal_stability": 0.9772,
+            "initial_weight_pct": 16.56,
+            "val_auroc_without_it": 0.6934,
+            "delta_when_removed": 0.002,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7917,
+            "domain_alignment": 0.8019,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.3,
+            "val_auroc_without_it": 0.6758,
+            "delta_when_removed": -0.0156,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8125,
+            "domain_alignment": 0.8393,
+            "normal_stability": 0.8505,
+            "initial_weight_pct": 16.26,
+            "val_auroc_without_it": 0.6914,
+            "delta_when_removed": 0.0,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.3438,
+            "domain_alignment": 0.2007,
+            "normal_stability": 0.6193,
+            "initial_weight_pct": 17.21,
+            "val_auroc_without_it": 0.6875,
+            "delta_when_removed": -0.0039,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.825,
+            "domain_alignment": 0.8648,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.58,
+            "val_auroc_without_it": 0.6484,
+            "delta_when_removed": -0.043,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.575,
+            "domain_alignment": 0.8771,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 17.08,
+            "val_auroc_without_it": 0.6777,
+            "delta_when_removed": -0.0137,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 1848.69,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mudestreda_spec\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mulsen_src_ir\",\n    \"mulsen_src_3d\"\n  ],\n  \"decision_summary\": \"Pruned only the Mudestreda Force Spectrogram dataset due to its high negative impact on domain alignment.\",\n  \"retrain_plan\": \"Retrain using the remaining expert datasets.\"\n}\n```",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "Pruned only the Mudestreda Force Spectrogram dataset due to its high negative impact on domain alignment.",
+        "retrain_plan": "Retrain using the remaining expert datasets."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8707,
+        "final_loss": 0.1039,
+        "learned_scale": 0.151,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_capsule_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.6758,
+      "after_retrain_test_auroc": 1.0,
+      "test_auroc_gain_pp": 0.21,
+      "final_weight_pct": {
+        "mvtec_rgb": 17.89,
+        "visa_rgb": 17.49,
+        "mulsen_src_rgb": 16.86,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 19.96,
+        "mulsen_src_3d": 12.8,
+        "retrained_multi_rgb": 15.0
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 17.01,
+          "visa_rgb": 20.12,
+          "mulsen_src_rgb": 16.06,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.52,
+          "mulsen_src_3d": 14.22,
+          "retrained_multi_rgb": 14.06
+        },
+        {
+          "mvtec_rgb": 18.91,
+          "visa_rgb": 18.7,
+          "mulsen_src_rgb": 16.73,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.12,
+          "mulsen_src_3d": 13.11,
+          "retrained_multi_rgb": 13.43
+        },
+        {
+          "mvtec_rgb": 17.7,
+          "visa_rgb": 17.07,
+          "mulsen_src_rgb": 16.5,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.53,
+          "mulsen_src_3d": 14.74,
+          "retrained_multi_rgb": 14.45
+        },
+        {
+          "mvtec_rgb": 17.39,
+          "visa_rgb": 16.54,
+          "mulsen_src_rgb": 18.26,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.7,
+          "mulsen_src_3d": 14.29,
+          "retrained_multi_rgb": 13.83
+        },
+        {
+          "mvtec_rgb": 16.35,
+          "visa_rgb": 17.11,
+          "mulsen_src_rgb": 15.66,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 22.6,
+          "mulsen_src_3d": 13.99,
+          "retrained_multi_rgb": 14.3
+        },
+        {
+          "mvtec_rgb": 16.56,
+          "visa_rgb": 20.2,
+          "mulsen_src_rgb": 15.86,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.45,
+          "mulsen_src_3d": 14.17,
+          "retrained_multi_rgb": 14.76
+        },
+        {
+          "mvtec_rgb": 16.67,
+          "visa_rgb": 16.41,
+          "mulsen_src_rgb": 16.24,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 23.06,
+          "mulsen_src_3d": 13.38,
+          "retrained_multi_rgb": 14.23
+        },
+        {
+          "mvtec_rgb": 16.09,
+          "visa_rgb": 19.62,
+          "mulsen_src_rgb": 17.04,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.6,
+          "mulsen_src_3d": 13.76,
+          "retrained_multi_rgb": 13.88
+        },
+        {
+          "mvtec_rgb": 18.5,
+          "visa_rgb": 17.11,
+          "mulsen_src_rgb": 17.16,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.75,
+          "mulsen_src_3d": 12.0,
+          "retrained_multi_rgb": 18.48
+        },
+        {
+          "mvtec_rgb": 18.59,
+          "visa_rgb": 17.2,
+          "mulsen_src_rgb": 17.25,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.03,
+          "mulsen_src_3d": 12.06,
+          "retrained_multi_rgb": 13.86
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 8,
+          "verdict": "ANOMALY",
+          "fused_score": 9.058,
+          "weights_pct": {
+            "mvtec_rgb": 18.5,
+            "visa_rgb": 17.11,
+            "mulsen_src_rgb": 17.16,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 16.75,
+            "mulsen_src_3d": 12.0,
+            "retrained_multi_rgb": 18.48
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 12.0,
+            "visa_rgb": 12.0,
+            "mulsen_src_rgb": 10.932,
+            "mudestreda_spec": 0.608,
+            "mulsen_src_ir": 2.733,
+            "mulsen_src_3d": 1.947,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "mvtec_rgb",
+            "retrained_multi_rgb"
+          ],
+          "interpretation": "['The dataset MVTEC RGB provided the highest anomaly score of 12.00, indicating potential issues in the image data.', 'The dataset VISAGE RGB also scored high at 12.00, suggesting similar concerns in the visual input.']",
+          "action": "Further investigation is required to analyze these anomalies in detail and determine their root cause.",
+          "llm_latency_ms": 1993.79,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 35,
+          "verdict": "NORMAL",
+          "fused_score": 0.042,
+          "weights_pct": {
+            "mvtec_rgb": 19.06,
+            "visa_rgb": 17.85,
+            "mulsen_src_rgb": 17.9,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 19.89,
+            "mulsen_src_3d": 12.52,
+            "retrained_multi_rgb": 12.78
+          },
+          "per_expert_z": {
+            "mvtec_rgb": -1.281,
+            "visa_rgb": -0.348,
+            "mulsen_src_rgb": -0.701,
+            "mudestreda_spec": -0.453,
+            "mulsen_src_ir": 0.213,
+            "mulsen_src_3d": -0.024,
+            "retrained_multi_rgb": -0.997
+          },
+          "dominant_experts": [
+            "mulsen_src_ir",
+            "mvtec_rgb"
+          ],
+          "interpretation": "['The dataset MVTEC RGB provided the highest anomaly score (-1.28) with a high fusion weight of 19.1%, indicating potential issues.', 'The dataset VISAGE RGB also showed an anomaly score (-0.35) but with a lower fusion weight of 17.9%.']",
+          "action": "Further investigation is recommended to confirm the findings.",
+          "llm_latency_ms": 2029.6,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "flat_pad": {
+      "n_train_normal": 90,
+      "n_test": 40,
+      "solo_test_auroc": {
+        "mvtec_rgb": 0.7333,
+        "visa_rgb": 0.6967,
+        "mulsen_src_rgb": 0.68,
+        "mudestreda_spec": 0.48,
+        "mulsen_src_ir": 0.7767,
+        "mulsen_src_3d": 0.9033,
+        "retrained_multi_rgb": 0.86
+      },
+      "before_ablation_val_auroc": 0.7593,
+      "before_ablation_test_auroc": 0.77,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.7,
+        "visa_rgb": 16.7,
+        "mulsen_src_rgb": 16.7,
+        "mudestreda_spec": 16.7,
+        "mulsen_src_ir": 16.51,
+        "mulsen_src_3d": 16.7
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.782,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.7,
+          "visa_rgb": 16.7,
+          "mulsen_src_rgb": 16.7,
+          "mudestreda_spec": 16.7,
+          "mulsen_src_ir": 16.51,
+          "mulsen_src_3d": 16.7
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.767,
+            "domain_alignment": 0.7326,
+            "normal_stability": 0.8971,
+            "initial_weight_pct": 16.7,
+            "val_auroc_without_it": 0.7882,
+            "delta_when_removed": 0.0062,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8466,
+            "domain_alignment": 0.6739,
+            "normal_stability": 0.8285,
+            "initial_weight_pct": 16.7,
+            "val_auroc_without_it": 0.7696,
+            "delta_when_removed": -0.0124,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.9148,
+            "domain_alignment": 0.8883,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.7,
+            "val_auroc_without_it": 0.7717,
+            "delta_when_removed": -0.0103,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7841,
+            "domain_alignment": 0.2225,
+            "normal_stability": 0.2525,
+            "initial_weight_pct": 16.7,
+            "val_auroc_without_it": 0.7717,
+            "delta_when_removed": -0.0103,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.8182,
+            "domain_alignment": 0.8363,
+            "normal_stability": 0.9117,
+            "initial_weight_pct": 16.51,
+            "val_auroc_without_it": 0.6612,
+            "delta_when_removed": -0.1209,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.6006,
+            "domain_alignment": 0.9616,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.7,
+            "val_auroc_without_it": 0.7273,
+            "delta_when_removed": -0.0548,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 2890.49,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mudestreda_spec\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mulsen_src_ir\",\n    \"mulsen_src_3d\"\n  ],\n  \"decision_summary\": \"The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (-0.0103) and negative delta if removed (-0.0103). It will be pruned.\",\n  \"retrain_plan\": \"Retrain on the remaining expert datasets including MVTEC, VisA, MulSen-AD Source RGB, MulSen-AD Source I",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (-0.0103) and negative delta if removed (-0.0103). It will be pruned.",
+        "retrain_plan": "Retrain on the remaining expert datasets including MVTEC, VisA, MulSen-AD Source RGB, MulSen-AD Source IR, and MulSen-AD Source 3D."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8772,
+        "final_loss": 0.1041,
+        "learned_scale": 0.1575,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_flat_pad_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.78,
+      "after_retrain_test_auroc": 0.8133,
+      "test_auroc_gain_pp": 4.33,
+      "final_weight_pct": {
+        "mvtec_rgb": 15.92,
+        "visa_rgb": 16.0,
+        "mulsen_src_rgb": 20.03,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 18.37,
+        "mulsen_src_3d": 12.35,
+        "retrained_multi_rgb": 17.32
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 15.62,
+          "visa_rgb": 15.7,
+          "mulsen_src_rgb": 19.65,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.93,
+          "mulsen_src_3d": 12.11,
+          "retrained_multi_rgb": 16.99
+        },
+        {
+          "mvtec_rgb": 16.1,
+          "visa_rgb": 16.19,
+          "mulsen_src_rgb": 20.26,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.44,
+          "mulsen_src_3d": 12.49,
+          "retrained_multi_rgb": 17.52
+        },
+        {
+          "mvtec_rgb": 15.62,
+          "visa_rgb": 15.7,
+          "mulsen_src_rgb": 19.65,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.93,
+          "mulsen_src_3d": 12.11,
+          "retrained_multi_rgb": 16.99
+        },
+        {
+          "mvtec_rgb": 15.62,
+          "visa_rgb": 15.7,
+          "mulsen_src_rgb": 19.65,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.93,
+          "mulsen_src_3d": 12.11,
+          "retrained_multi_rgb": 16.99
+        },
+        {
+          "mvtec_rgb": 16.17,
+          "visa_rgb": 16.25,
+          "mulsen_src_rgb": 20.35,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.1,
+          "mulsen_src_3d": 12.54,
+          "retrained_multi_rgb": 17.59
+        },
+        {
+          "mvtec_rgb": 15.62,
+          "visa_rgb": 15.7,
+          "mulsen_src_rgb": 19.65,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.93,
+          "mulsen_src_3d": 12.11,
+          "retrained_multi_rgb": 16.99
+        },
+        {
+          "mvtec_rgb": 15.62,
+          "visa_rgb": 15.7,
+          "mulsen_src_rgb": 19.65,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 19.93,
+          "mulsen_src_3d": 12.11,
+          "retrained_multi_rgb": 16.99
+        },
+        {
+          "mvtec_rgb": 15.84,
+          "visa_rgb": 15.93,
+          "mulsen_src_rgb": 19.93,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.77,
+          "mulsen_src_3d": 12.29,
+          "retrained_multi_rgb": 17.24
+        },
+        {
+          "mvtec_rgb": 16.46,
+          "visa_rgb": 16.55,
+          "mulsen_src_rgb": 20.72,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 15.59,
+          "mulsen_src_3d": 12.77,
+          "retrained_multi_rgb": 17.91
+        },
+        {
+          "mvtec_rgb": 16.46,
+          "visa_rgb": 16.55,
+          "mulsen_src_rgb": 20.72,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 15.59,
+          "mulsen_src_3d": 12.77,
+          "retrained_multi_rgb": 17.91
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 3,
+          "verdict": "ANOMALY",
+          "fused_score": 8.203,
+          "weights_pct": {
+            "mvtec_rgb": 15.62,
+            "visa_rgb": 15.7,
+            "mulsen_src_rgb": 19.65,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 19.93,
+            "mulsen_src_3d": 12.11,
+            "retrained_multi_rgb": 16.99
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 12.0,
+            "visa_rgb": 9.287,
+            "mulsen_src_rgb": 7.291,
+            "mudestreda_spec": 3.053,
+            "mulsen_src_ir": 5.609,
+            "mulsen_src_3d": 2.327,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "mulsen_src_ir",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "['The active experts identified in the dataset suggest that these modalities have detected anomalies.', \"The high fusion weights indicate that these modalities' scores were weighted more heavily in the final decision.\"]",
+          "action": "Further investigation is recommended to understand the cause of the anomalies and take appropriate corrective actions.",
+          "llm_latency_ms": 1767.08,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 24,
+          "verdict": "NORMAL",
+          "fused_score": 0.683,
+          "weights_pct": {
+            "mvtec_rgb": 15.68,
+            "visa_rgb": 15.76,
+            "mulsen_src_rgb": 19.73,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 19.62,
+            "mulsen_src_3d": 12.16,
+            "retrained_multi_rgb": 17.06
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 1.091,
+            "visa_rgb": 1.015,
+            "mulsen_src_rgb": -0.128,
+            "mudestreda_spec": -0.096,
+            "mulsen_src_ir": 1.263,
+            "mulsen_src_3d": -0.574,
+            "retrained_multi_rgb": 0.609
+          },
+          "dominant_experts": [
+            "mulsen_src_rgb",
+            "mulsen_src_ir"
+          ],
+          "interpretation": "[\"The dataset 'mvtec_rgb' and 'visa_rgb' have high scores indicating potential anomalies.\", 'These scores suggest that the model may be detecting irregular patterns or outliers in these specific modalities.']",
+          "action": "Further investigation is needed to understand the root cause of the detected anomalies in these modalities.",
+          "llm_latency_ms": 1753.44,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "nut": {
+      "n_train_normal": 118,
+      "n_test": 39,
+      "solo_test_auroc": {
+        "mvtec_rgb": 0.7828,
+        "visa_rgb": 0.9172,
+        "mulsen_src_rgb": 0.8862,
+        "mudestreda_spec": 0.7724,
+        "mulsen_src_ir": 0.8069,
+        "mulsen_src_3d": 0.8241,
+        "retrained_multi_rgb": 0.9379
+      },
+      "before_ablation_val_auroc": 0.5706,
+      "before_ablation_test_auroc": 0.9862,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.81,
+        "visa_rgb": 16.81,
+        "mulsen_src_rgb": 16.81,
+        "mudestreda_spec": 16.81,
+        "mulsen_src_ir": 17.41,
+        "mulsen_src_3d": 15.36
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.5783,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.81,
+          "visa_rgb": 16.81,
+          "mulsen_src_rgb": 16.81,
+          "mudestreda_spec": 16.81,
+          "mulsen_src_ir": 17.41,
+          "mulsen_src_3d": 15.36
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.6417,
+            "domain_alignment": 0.7395,
+            "normal_stability": 0.9817,
+            "initial_weight_pct": 16.81,
+            "val_auroc_without_it": 0.5756,
+            "delta_when_removed": -0.0028,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.615,
+            "domain_alignment": 0.6721,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.81,
+            "val_auroc_without_it": 0.5761,
+            "delta_when_removed": -0.0022,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.575,
+            "domain_alignment": 0.8855,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.81,
+            "val_auroc_without_it": 0.5683,
+            "delta_when_removed": -0.01,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.4683,
+            "domain_alignment": 0.2122,
+            "normal_stability": 0.3601,
+            "initial_weight_pct": 16.81,
+            "val_auroc_without_it": 0.5983,
+            "delta_when_removed": 0.02,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.6517,
+            "domain_alignment": 0.8345,
+            "normal_stability": 0.6291,
+            "initial_weight_pct": 17.41,
+            "val_auroc_without_it": 0.5522,
+            "delta_when_removed": -0.0261,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.5567,
+            "domain_alignment": 0.8483,
+            "normal_stability": 0.6103,
+            "initial_weight_pct": 15.36,
+            "val_auroc_without_it": 0.5717,
+            "delta_when_removed": -0.0067,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 1713.75,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mulsen_src_3d\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mudestreda_spec\"\n  ],\n  \"decision_summary\": \"Pruned only the Mudestreda Force Spectrogram dataset due to high negative impact on domain alignment.\",\n  \"retrain_plan\": \"Retrain using remaining expert datasets.\"\n}\n```",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "Pruned only the Mudestreda Force Spectrogram dataset due to high negative impact on domain alignment.",
+        "retrain_plan": "Retrain using remaining expert datasets."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8782,
+        "final_loss": 0.1076,
+        "learned_scale": 0.1576,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_nut_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.6033,
+      "after_retrain_test_auroc": 0.9793,
+      "test_auroc_gain_pp": -0.69,
+      "final_weight_pct": {
+        "mvtec_rgb": 18.05,
+        "visa_rgb": 17.3,
+        "mulsen_src_rgb": 18.44,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 17.83,
+        "mulsen_src_3d": 11.14,
+        "retrained_multi_rgb": 17.24
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 18.46,
+          "visa_rgb": 17.7,
+          "mulsen_src_rgb": 18.86,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.38,
+          "mulsen_src_3d": 10.97,
+          "retrained_multi_rgb": 17.63
+        },
+        {
+          "mvtec_rgb": 18.32,
+          "visa_rgb": 17.55,
+          "mulsen_src_rgb": 18.71,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.87,
+          "mulsen_src_3d": 11.06,
+          "retrained_multi_rgb": 17.49
+        },
+        {
+          "mvtec_rgb": 18.15,
+          "visa_rgb": 17.39,
+          "mulsen_src_rgb": 18.54,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.5,
+          "mulsen_src_3d": 10.09,
+          "retrained_multi_rgb": 17.33
+        },
+        {
+          "mvtec_rgb": 18.62,
+          "visa_rgb": 17.84,
+          "mulsen_src_rgb": 19.02,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.65,
+          "mulsen_src_3d": 10.1,
+          "retrained_multi_rgb": 17.77
+        },
+        {
+          "mvtec_rgb": 18.5,
+          "visa_rgb": 17.73,
+          "mulsen_src_rgb": 18.89,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.12,
+          "mulsen_src_3d": 10.11,
+          "retrained_multi_rgb": 17.66
+        },
+        {
+          "mvtec_rgb": 18.71,
+          "visa_rgb": 17.93,
+          "mulsen_src_rgb": 19.11,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.22,
+          "mulsen_src_3d": 10.15,
+          "retrained_multi_rgb": 17.87
+        },
+        {
+          "mvtec_rgb": 17.75,
+          "visa_rgb": 17.01,
+          "mulsen_src_rgb": 18.13,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 20.56,
+          "mulsen_src_3d": 9.63,
+          "retrained_multi_rgb": 16.94
+        },
+        {
+          "mvtec_rgb": 17.86,
+          "visa_rgb": 17.11,
+          "mulsen_src_rgb": 18.24,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 20.05,
+          "mulsen_src_3d": 9.69,
+          "retrained_multi_rgb": 17.05
+        },
+        {
+          "mvtec_rgb": 18.65,
+          "visa_rgb": 17.88,
+          "mulsen_src_rgb": 19.05,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.5,
+          "mulsen_src_3d": 10.12,
+          "retrained_multi_rgb": 17.81
+        },
+        {
+          "mvtec_rgb": 18.41,
+          "visa_rgb": 17.64,
+          "mulsen_src_rgb": 18.8,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 15.23,
+          "mulsen_src_3d": 12.33,
+          "retrained_multi_rgb": 17.58
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 4,
+          "verdict": "ANOMALY",
+          "fused_score": 6.014,
+          "weights_pct": {
+            "mvtec_rgb": 18.5,
+            "visa_rgb": 17.73,
+            "mulsen_src_rgb": 18.89,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 17.12,
+            "mulsen_src_3d": 10.11,
+            "retrained_multi_rgb": 17.66
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 6.891,
+            "visa_rgb": 4.578,
+            "mulsen_src_rgb": 4.523,
+            "mudestreda_spec": 3.56,
+            "mulsen_src_ir": 1.78,
+            "mulsen_src_3d": 6.429,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "mulsen_src_rgb",
+            "mvtec_rgb"
+          ],
+          "interpretation": "[\"The dataset 'mvtec_rgb' and 'visa_rgb' have the highest scores, indicating anomalies in these modalities.\", 'These high scores suggest that there may be issues or outliers present in the images captured by these sensors.']",
+          "action": "Further investigation is required to identify the root cause of the anomalies detected in these modalities.",
+          "llm_latency_ms": 1907.83,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 26,
+          "verdict": "NORMAL",
+          "fused_score": 0.147,
+          "weights_pct": {
+            "mvtec_rgb": 17.35,
+            "visa_rgb": 16.63,
+            "mulsen_src_rgb": 17.72,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 20.1,
+            "mulsen_src_3d": 11.63,
+            "retrained_multi_rgb": 16.57
+          },
+          "per_expert_z": {
+            "mvtec_rgb": -0.114,
+            "visa_rgb": 0.083,
+            "mulsen_src_rgb": -0.177,
+            "mudestreda_spec": 1.552,
+            "mulsen_src_ir": -0.518,
+            "mulsen_src_3d": 0.192,
+            "retrained_multi_rgb": 0.668
+          },
+          "dominant_experts": [
+            "mulsen_src_ir",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "['The dataset MVTEC RGB provided the highest anomaly scores (-0.11) and had the highest fusion weight (17.4%). This suggests that the anomalies detected by MVTEC RGB may be more significant.', 'The dataset VISAGE RGB also provided high anomaly scores (+0.08) but with a lower fusion weight (16.6%). While it is still an important factor, its contribution seems less substantial compared to MVTEC RGB.']",
+          "action": "Further investigation into the anomalies detected by MVTEC RGB should be conducted to ensure they do not represent false positives or other issues in the production process.",
+          "llm_latency_ms": 2886.05,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "plastic_cylinder": {
+      "n_train_normal": 90,
+      "n_test": 38,
+      "solo_test_auroc": {
+        "mvtec_rgb": 0.8929,
+        "visa_rgb": 0.9679,
+        "mulsen_src_rgb": 0.8786,
+        "mudestreda_spec": 0.8214,
+        "mulsen_src_ir": 0.95,
+        "mulsen_src_3d": 0.7179,
+        "retrained_multi_rgb": 0.9357
+      },
+      "before_ablation_val_auroc": 0.6983,
+      "before_ablation_test_auroc": 1.0,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.86,
+        "visa_rgb": 16.86,
+        "mulsen_src_rgb": 16.86,
+        "mudestreda_spec": 16.86,
+        "mulsen_src_ir": 16.25,
+        "mulsen_src_3d": 16.32
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.7645,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.86,
+          "visa_rgb": 16.86,
+          "mulsen_src_rgb": 16.86,
+          "mudestreda_spec": 16.86,
+          "mulsen_src_ir": 16.25,
+          "mulsen_src_3d": 16.32
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8153,
+            "domain_alignment": 0.7586,
+            "normal_stability": 0.7055,
+            "initial_weight_pct": 16.86,
+            "val_auroc_without_it": 0.7686,
+            "delta_when_removed": 0.0041,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8608,
+            "domain_alignment": 0.6654,
+            "normal_stability": 0.6708,
+            "initial_weight_pct": 16.86,
+            "val_auroc_without_it": 0.7645,
+            "delta_when_removed": 0.0,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8153,
+            "domain_alignment": 0.8807,
+            "normal_stability": 0.7205,
+            "initial_weight_pct": 16.86,
+            "val_auroc_without_it": 0.7583,
+            "delta_when_removed": -0.0062,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.696,
+            "domain_alignment": 0.2479,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.86,
+            "val_auroc_without_it": 0.7562,
+            "delta_when_removed": -0.0083,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.7922,
+            "domain_alignment": 0.8466,
+            "normal_stability": 0.5839,
+            "initial_weight_pct": 16.25,
+            "val_auroc_without_it": 0.6983,
+            "delta_when_removed": -0.0661,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.9091,
+            "domain_alignment": 0.906,
+            "normal_stability": 0.9435,
+            "initial_weight_pct": 16.32,
+            "val_auroc_without_it": 0.6952,
+            "delta_when_removed": -0.0692,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 2908.76,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mudestreda_spec\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mulsen_src_ir\",\n    \"mulsen_src_3d\"\n  ],\n  \"decision_summary\": \"The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (-0.0083) and negative delta if removed (-0.0083). This dataset will be pruned.\",\n  \"retrain_plan\": \"Retrain on the remaining expert datasets including MVTEC, VisA, MulSen-AD Source RGB, MulSen-A",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (-0.0083) and negative delta if removed (-0.0083). This dataset will be pruned.",
+        "retrain_plan": "Retrain on the remaining expert datasets including MVTEC, VisA, MulSen-AD Source RGB, MulSen-AD Source IR, and MulSen-AD Source 3D."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8797,
+        "final_loss": 0.103,
+        "learned_scale": 0.1565,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_plastic_cylinder_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.7004,
+      "after_retrain_test_auroc": 1.0,
+      "test_auroc_gain_pp": 0.0,
+      "final_weight_pct": {
+        "mvtec_rgb": 16.47,
+        "visa_rgb": 16.11,
+        "mulsen_src_rgb": 17.5,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 16.41,
+        "mulsen_src_3d": 16.04,
+        "retrained_multi_rgb": 17.47
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 16.57,
+          "visa_rgb": 16.21,
+          "mulsen_src_rgb": 17.61,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 15.09,
+          "mulsen_src_3d": 16.61,
+          "retrained_multi_rgb": 17.92
+        },
+        {
+          "mvtec_rgb": 16.76,
+          "visa_rgb": 16.4,
+          "mulsen_src_rgb": 17.81,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.26,
+          "mulsen_src_3d": 13.64,
+          "retrained_multi_rgb": 18.13
+        },
+        {
+          "mvtec_rgb": 16.76,
+          "visa_rgb": 16.4,
+          "mulsen_src_rgb": 17.81,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.26,
+          "mulsen_src_3d": 13.64,
+          "retrained_multi_rgb": 18.13
+        },
+        {
+          "mvtec_rgb": 16.54,
+          "visa_rgb": 16.19,
+          "mulsen_src_rgb": 17.58,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.04,
+          "mulsen_src_3d": 14.77,
+          "retrained_multi_rgb": 17.89
+        },
+        {
+          "mvtec_rgb": 16.24,
+          "visa_rgb": 15.9,
+          "mulsen_src_rgb": 17.27,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.73,
+          "mulsen_src_3d": 16.29,
+          "retrained_multi_rgb": 17.57
+        },
+        {
+          "mvtec_rgb": 16.3,
+          "visa_rgb": 15.96,
+          "mulsen_src_rgb": 17.33,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.79,
+          "mulsen_src_3d": 15.98,
+          "retrained_multi_rgb": 17.64
+        },
+        {
+          "mvtec_rgb": 16.24,
+          "visa_rgb": 15.9,
+          "mulsen_src_rgb": 17.27,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.73,
+          "mulsen_src_3d": 16.29,
+          "retrained_multi_rgb": 17.57
+        },
+        {
+          "mvtec_rgb": 16.24,
+          "visa_rgb": 15.9,
+          "mulsen_src_rgb": 17.27,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.73,
+          "mulsen_src_3d": 16.29,
+          "retrained_multi_rgb": 17.57
+        },
+        {
+          "mvtec_rgb": 16.24,
+          "visa_rgb": 15.9,
+          "mulsen_src_rgb": 17.27,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.73,
+          "mulsen_src_3d": 16.29,
+          "retrained_multi_rgb": 17.57
+        },
+        {
+          "mvtec_rgb": 16.24,
+          "visa_rgb": 15.9,
+          "mulsen_src_rgb": 17.27,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.73,
+          "mulsen_src_3d": 16.29,
+          "retrained_multi_rgb": 17.57
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 14,
+          "verdict": "ANOMALY",
+          "fused_score": 9.84,
+          "weights_pct": {
+            "mvtec_rgb": 16.24,
+            "visa_rgb": 15.9,
+            "mulsen_src_rgb": 17.27,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 16.73,
+            "mulsen_src_3d": 16.29,
+            "retrained_multi_rgb": 17.57
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 12.0,
+            "visa_rgb": 12.0,
+            "mulsen_src_rgb": 6.779,
+            "mudestreda_spec": 0.657,
+            "mulsen_src_ir": 11.383,
+            "mulsen_src_3d": 4.906,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "retrained_multi_rgb",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "['The active experts identified in the dataset suggest that these modalities have detected anomalies.', \"The high fusion weights indicate that these modalities' scores were weighted more heavily due to their higher detection rates.\"]",
+          "action": "Further investigation is recommended to understand the cause of the anomalies and take appropriate corrective actions.",
+          "llm_latency_ms": 1799.62,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 23,
+          "verdict": "NORMAL",
+          "fused_score": 0.432,
+          "weights_pct": {
+            "mvtec_rgb": 16.77,
+            "visa_rgb": 16.42,
+            "mulsen_src_rgb": 17.83,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 14.03,
+            "mulsen_src_3d": 16.81,
+            "retrained_multi_rgb": 18.14
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 0.642,
+            "visa_rgb": 1.282,
+            "mulsen_src_rgb": -0.474,
+            "mudestreda_spec": -0.017,
+            "mulsen_src_ir": 0.12,
+            "mulsen_src_3d": -0.778,
+            "retrained_multi_rgb": 0.535
+          },
+          "dominant_experts": [
+            "retrained_multi_rgb",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "['The active experts identified in the dataset suggest that the plastic cylinder is normal.', \"The high fusion weights of 'mvtec_rgb' and 'visa_rgb' indicate their significant influence on the overall assessment.\"]",
+          "action": "No further action required as the sample is deemed normal based on the provided data.",
+          "llm_latency_ms": 1746.31,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "screw": {
+      "n_train_normal": 90,
+      "n_test": 41,
+      "solo_test_auroc": {
+        "mvtec_rgb": 0.9613,
+        "visa_rgb": 0.9581,
+        "mulsen_src_rgb": 0.6903,
+        "mudestreda_spec": 0.2968,
+        "mulsen_src_ir": 0.8935,
+        "mulsen_src_3d": 0.6226,
+        "retrained_multi_rgb": 0.871
+      },
+      "before_ablation_val_auroc": 0.6725,
+      "before_ablation_test_auroc": 0.9097,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.68,
+        "visa_rgb": 16.68,
+        "mulsen_src_rgb": 16.68,
+        "mudestreda_spec": 16.68,
+        "mulsen_src_ir": 16.16,
+        "mulsen_src_3d": 17.11
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.7283,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.68,
+          "visa_rgb": 16.68,
+          "mulsen_src_rgb": 16.68,
+          "mudestreda_spec": 16.68,
+          "mulsen_src_ir": 16.16,
+          "mulsen_src_3d": 17.11
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.625,
+            "domain_alignment": 0.6739,
+            "normal_stability": 0.6999,
+            "initial_weight_pct": 16.68,
+            "val_auroc_without_it": 0.7159,
+            "delta_when_removed": -0.0124,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.767,
+            "domain_alignment": 0.6551,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.68,
+            "val_auroc_without_it": 0.7231,
+            "delta_when_removed": -0.0052,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.8182,
+            "domain_alignment": 0.8597,
+            "normal_stability": 0.3475,
+            "initial_weight_pct": 16.68,
+            "val_auroc_without_it": 0.7118,
+            "delta_when_removed": -0.0165,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.767,
+            "domain_alignment": 0.1913,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.68,
+            "val_auroc_without_it": 0.7107,
+            "delta_when_removed": -0.0176,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.6623,
+            "domain_alignment": 0.8021,
+            "normal_stability": 0.5533,
+            "initial_weight_pct": 16.16,
+            "val_auroc_without_it": 0.6426,
+            "delta_when_removed": -0.0857,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.8052,
+            "domain_alignment": 0.8293,
+            "normal_stability": 0.5923,
+            "initial_weight_pct": 17.11,
+            "val_auroc_without_it": 0.6333,
+            "delta_when_removed": -0.095,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 2906.58,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mudestreda_spec\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mulsen_src_ir\",\n    \"mulsen_src_3d\"\n  ],\n  \"decision_summary\": \"The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (-0.0176) and negative delta if removed (-0.0176). This dataset will be pruned.\",\n  \"retrain_plan\": \"Retrain on the remaining expert datasets including MVTEC, VisA, MulSen-AD Source RGB, MulSen-A",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (-0.0176) and negative delta if removed (-0.0176). This dataset will be pruned.",
+        "retrain_plan": "Retrain on the remaining expert datasets including MVTEC, VisA, MulSen-AD Source RGB, MulSen-AD Source IR, and MulSen-AD Source 3D."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8829,
+        "final_loss": 0.1059,
+        "learned_scale": 0.1567,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_screw_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.6405,
+      "after_retrain_test_auroc": 0.9355,
+      "test_auroc_gain_pp": 2.58,
+      "final_weight_pct": {
+        "mvtec_rgb": 15.17,
+        "visa_rgb": 19.2,
+        "mulsen_src_rgb": 16.37,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 15.92,
+        "mulsen_src_3d": 14.43,
+        "retrained_multi_rgb": 18.9
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 15.44,
+          "visa_rgb": 19.55,
+          "mulsen_src_rgb": 16.67,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 15.69,
+          "mulsen_src_3d": 13.24,
+          "retrained_multi_rgb": 19.42
+        },
+        {
+          "mvtec_rgb": 16.4,
+          "visa_rgb": 20.75,
+          "mulsen_src_rgb": 17.7,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 14.87,
+          "mulsen_src_3d": 13.54,
+          "retrained_multi_rgb": 16.74
+        },
+        {
+          "mvtec_rgb": 15.32,
+          "visa_rgb": 19.38,
+          "mulsen_src_rgb": 16.53,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.54,
+          "mulsen_src_3d": 12.98,
+          "retrained_multi_rgb": 19.26
+        },
+        {
+          "mvtec_rgb": 15.19,
+          "visa_rgb": 19.22,
+          "mulsen_src_rgb": 16.39,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.4,
+          "mulsen_src_3d": 13.72,
+          "retrained_multi_rgb": 19.09
+        },
+        {
+          "mvtec_rgb": 15.54,
+          "visa_rgb": 19.66,
+          "mulsen_src_rgb": 16.77,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.77,
+          "mulsen_src_3d": 11.73,
+          "retrained_multi_rgb": 19.53
+        },
+        {
+          "mvtec_rgb": 15.21,
+          "visa_rgb": 19.25,
+          "mulsen_src_rgb": 16.42,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.43,
+          "mulsen_src_3d": 13.56,
+          "retrained_multi_rgb": 19.13
+        },
+        {
+          "mvtec_rgb": 15.34,
+          "visa_rgb": 19.41,
+          "mulsen_src_rgb": 16.55,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.56,
+          "mulsen_src_3d": 12.86,
+          "retrained_multi_rgb": 19.28
+        },
+        {
+          "mvtec_rgb": 15.48,
+          "visa_rgb": 19.59,
+          "mulsen_src_rgb": 16.7,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.71,
+          "mulsen_src_3d": 12.05,
+          "retrained_multi_rgb": 19.46
+        },
+        {
+          "mvtec_rgb": 15.46,
+          "visa_rgb": 19.56,
+          "mulsen_src_rgb": 16.68,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 13.6,
+          "mulsen_src_3d": 15.27,
+          "retrained_multi_rgb": 19.43
+        },
+        {
+          "mvtec_rgb": 14.94,
+          "visa_rgb": 18.91,
+          "mulsen_src_rgb": 16.13,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.13,
+          "mulsen_src_3d": 15.11,
+          "retrained_multi_rgb": 18.79
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 2,
+          "verdict": "ANOMALY",
+          "fused_score": 7.307,
+          "weights_pct": {
+            "mvtec_rgb": 15.32,
+            "visa_rgb": 19.38,
+            "mulsen_src_rgb": 16.53,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 16.54,
+            "mulsen_src_3d": 12.98,
+            "retrained_multi_rgb": 19.26
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 5.852,
+            "visa_rgb": 5.863,
+            "mulsen_src_rgb": 12.0,
+            "mudestreda_spec": 0.102,
+            "mulsen_src_ir": 3.592,
+            "mulsen_src_3d": 4.593,
+            "retrained_multi_rgb": 10.909
+          },
+          "dominant_experts": [
+            "visa_rgb",
+            "retrained_multi_rgb"
+          ],
+          "interpretation": "['The active experts identified in the dataset suggest that the anomalies detected by these modalities indicate potential issues with the screw inspection.', \"The high fusion weights of 'mvtec_rgb' and 'visa_rgb' further support their role as primary drivers in identifying the anomaly.\"]",
+          "action": "Further investigation is recommended to analyze the specific anomalies reported by these modalities and take appropriate corrective actions.",
+          "llm_latency_ms": 2061.74,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 30,
+          "verdict": "ANOMALY",
+          "fused_score": 2.048,
+          "weights_pct": {
+            "mvtec_rgb": 15.11,
+            "visa_rgb": 19.12,
+            "mulsen_src_rgb": 16.31,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 16.32,
+            "mulsen_src_3d": 14.15,
+            "retrained_multi_rgb": 19.0
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 1.097,
+            "visa_rgb": 1.425,
+            "mulsen_src_rgb": 5.653,
+            "mudestreda_spec": 1.483,
+            "mulsen_src_ir": -1.583,
+            "mulsen_src_3d": 1.443,
+            "retrained_multi_rgb": 2.549
+          },
+          "dominant_experts": [
+            "visa_rgb",
+            "retrained_multi_rgb"
+          ],
+          "interpretation": "['The active experts identified in the dataset suggest that the sample is an anomaly.', 'Both mvtec_rgb and visa_rgb have high anomaly scores indicating potential issues.']",
+          "action": "Further investigation into the sample is recommended to identify the cause of the anomaly.",
+          "llm_latency_ms": 1624.09,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "solar_panel": {
+      "n_train_normal": 90,
+      "n_test": 49,
+      "solo_test_auroc": {
+        "mvtec_rgb": 0.7949,
+        "visa_rgb": 0.8974,
+        "mulsen_src_rgb": 0.8744,
+        "mudestreda_spec": 0.3692,
+        "mulsen_src_ir": 0.9051,
+        "mulsen_src_3d": 0.6359,
+        "retrained_multi_rgb": 0.8769
+      },
+      "before_ablation_val_auroc": 0.7397,
+      "before_ablation_test_auroc": 0.7667,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.75,
+        "visa_rgb": 16.75,
+        "mulsen_src_rgb": 16.75,
+        "mudestreda_spec": 16.75,
+        "mulsen_src_ir": 16.25,
+        "mulsen_src_3d": 16.75
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.7686,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.75,
+          "visa_rgb": 16.75,
+          "mulsen_src_rgb": 16.75,
+          "mudestreda_spec": 16.75,
+          "mulsen_src_ir": 16.25,
+          "mulsen_src_3d": 16.75
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.9432,
+            "domain_alignment": 0.7643,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.75,
+            "val_auroc_without_it": 0.7521,
+            "delta_when_removed": -0.0165,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.9261,
+            "domain_alignment": 0.7806,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.75,
+            "val_auroc_without_it": 0.7417,
+            "delta_when_removed": -0.0269,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7614,
+            "domain_alignment": 0.8794,
+            "normal_stability": 0.6059,
+            "initial_weight_pct": 16.75,
+            "val_auroc_without_it": 0.7603,
+            "delta_when_removed": -0.0083,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.5114,
+            "domain_alignment": 0.2338,
+            "normal_stability": 0.3476,
+            "initial_weight_pct": 16.75,
+            "val_auroc_without_it": 0.7789,
+            "delta_when_removed": 0.0103,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.8247,
+            "domain_alignment": 0.8394,
+            "normal_stability": 0.8257,
+            "initial_weight_pct": 16.25,
+            "val_auroc_without_it": 0.7252,
+            "delta_when_removed": -0.0434,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.6818,
+            "domain_alignment": 0.9664,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.75,
+            "val_auroc_without_it": 0.687,
+            "delta_when_removed": -0.0816,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 1776.29,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mulsen_src_3d\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mudestreda_spec\"\n  ],\n  \"decision_summary\": \"The MulSen-AD Source 3D dataset is pruned as it has a negative impact on domain alignment.\",\n  \"retrain_plan\": \"Retrain models using only the remaining expert datasets.\"\n}\n```",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "The MulSen-AD Source 3D dataset is pruned as it has a negative impact on domain alignment.",
+        "retrain_plan": "Retrain models using only the remaining expert datasets."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8991,
+        "final_loss": 0.1065,
+        "learned_scale": 0.149,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_solar_panel_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.7273,
+      "after_retrain_test_auroc": 0.9667,
+      "test_auroc_gain_pp": 20.0,
+      "final_weight_pct": {
+        "mvtec_rgb": 18.47,
+        "visa_rgb": 18.36,
+        "mulsen_src_rgb": 14.16,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 16.98,
+        "mulsen_src_3d": 12.78,
+        "retrained_multi_rgb": 19.25
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 17.64,
+          "visa_rgb": 17.53,
+          "mulsen_src_rgb": 13.52,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.66,
+          "mulsen_src_3d": 12.2,
+          "retrained_multi_rgb": 22.45
+        },
+        {
+          "mvtec_rgb": 17.64,
+          "visa_rgb": 17.53,
+          "mulsen_src_rgb": 13.52,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.66,
+          "mulsen_src_3d": 12.2,
+          "retrained_multi_rgb": 22.45
+        },
+        {
+          "mvtec_rgb": 18.54,
+          "visa_rgb": 18.43,
+          "mulsen_src_rgb": 14.22,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.51,
+          "mulsen_src_3d": 12.82,
+          "retrained_multi_rgb": 18.48
+        },
+        {
+          "mvtec_rgb": 17.64,
+          "visa_rgb": 17.53,
+          "mulsen_src_rgb": 13.52,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.66,
+          "mulsen_src_3d": 12.2,
+          "retrained_multi_rgb": 22.45
+        },
+        {
+          "mvtec_rgb": 18.13,
+          "visa_rgb": 18.02,
+          "mulsen_src_rgb": 13.9,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.12,
+          "mulsen_src_3d": 12.54,
+          "retrained_multi_rgb": 20.29
+        },
+        {
+          "mvtec_rgb": 19.0,
+          "visa_rgb": 18.89,
+          "mulsen_src_rgb": 14.57,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.95,
+          "mulsen_src_3d": 13.15,
+          "retrained_multi_rgb": 16.44
+        },
+        {
+          "mvtec_rgb": 17.64,
+          "visa_rgb": 17.53,
+          "mulsen_src_rgb": 13.52,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.66,
+          "mulsen_src_3d": 12.2,
+          "retrained_multi_rgb": 22.45
+        },
+        {
+          "mvtec_rgb": 18.87,
+          "visa_rgb": 18.75,
+          "mulsen_src_rgb": 14.47,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.82,
+          "mulsen_src_3d": 13.05,
+          "retrained_multi_rgb": 17.04
+        },
+        {
+          "mvtec_rgb": 18.2,
+          "visa_rgb": 18.1,
+          "mulsen_src_rgb": 13.96,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 17.19,
+          "mulsen_src_3d": 12.59,
+          "retrained_multi_rgb": 19.95
+        },
+        {
+          "mvtec_rgb": 17.67,
+          "visa_rgb": 17.57,
+          "mulsen_src_rgb": 13.55,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 16.69,
+          "mulsen_src_3d": 12.23,
+          "retrained_multi_rgb": 22.29
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 3,
+          "verdict": "ANOMALY",
+          "fused_score": 5.885,
+          "weights_pct": {
+            "mvtec_rgb": 17.64,
+            "visa_rgb": 17.53,
+            "mulsen_src_rgb": 13.52,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 16.66,
+            "mulsen_src_3d": 12.2,
+            "retrained_multi_rgb": 22.45
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 4.472,
+            "visa_rgb": 3.364,
+            "mulsen_src_rgb": 7.153,
+            "mudestreda_spec": 6.55,
+            "mulsen_src_ir": 4.918,
+            "mulsen_src_3d": 0.214,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "retrained_multi_rgb",
+            "mvtec_rgb"
+          ],
+          "interpretation": "['The active experts identified in the dataset suggest that the anomalies detected by these modalities indicate potential issues or deviations from normal patterns.', 'These anomalies could be related to specific features of the solar panels being inspected.']",
+          "action": "Further investigation is recommended to analyze the data from these modalities and determine the root cause of the anomalies.",
+          "llm_latency_ms": 1899.89,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 34,
+          "verdict": "NORMAL",
+          "fused_score": 0.306,
+          "weights_pct": {
+            "mvtec_rgb": 18.68,
+            "visa_rgb": 18.57,
+            "mulsen_src_rgb": 14.33,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 17.64,
+            "mulsen_src_3d": 12.92,
+            "retrained_multi_rgb": 17.86
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 0.349,
+            "visa_rgb": -0.606,
+            "mulsen_src_rgb": 0.046,
+            "mudestreda_spec": 11.781,
+            "mulsen_src_ir": 0.753,
+            "mulsen_src_3d": -0.705,
+            "retrained_multi_rgb": 0.569
+          },
+          "dominant_experts": [
+            "mvtec_rgb",
+            "visa_rgb"
+          ],
+          "interpretation": "[\"The active experts identified in the dataset suggest that the primary drivers of the decision were the 'mvtec_rgb' and 'visa_rgb' modalities.\", 'These modalities have higher fusion weights indicating their significance in determining the normality or abnormality of the inspection sample.']",
+          "action": "No further actions required as the sample is deemed to be within normal limits based on the provided data.",
+          "llm_latency_ms": 2045.52,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    },
+    "spring_pad": {
+      "n_train_normal": 86,
+      "n_test": 34,
+      "solo_test_auroc": {
+        "mvtec_rgb": 0.95,
+        "visa_rgb": 0.9792,
+        "mulsen_src_rgb": 0.9333,
+        "mudestreda_spec": 0.6833,
+        "mulsen_src_ir": 0.8875,
+        "mulsen_src_3d": 0.8167,
+        "retrained_multi_rgb": 0.9875
+      },
+      "before_ablation_val_auroc": 0.6374,
+      "before_ablation_test_auroc": 0.9792,
+      "before_weight_pct": {
+        "mvtec_rgb": 16.9,
+        "visa_rgb": 16.9,
+        "mulsen_src_rgb": 16.9,
+        "mudestreda_spec": 16.9,
+        "mulsen_src_ir": 15.52,
+        "mulsen_src_3d": 16.9
+      },
+      "ablation_report": {
+        "all_datasets_val_auroc": 0.6622,
+        "initial_weight_pct": {
+          "mvtec_rgb": 16.9,
+          "visa_rgb": 16.9,
+          "mulsen_src_rgb": 16.9,
+          "mudestreda_spec": 16.9,
+          "mulsen_src_ir": 15.52,
+          "mulsen_src_3d": 16.9
+        },
+        "ablation_table": [
+          {
+            "dropped_expert": "mvtec_rgb",
+            "dataset_name": "MVTec AD",
+            "modality": "rgb",
+            "solo_val_auroc": 0.6278,
+            "domain_alignment": 0.7351,
+            "normal_stability": 0.5932,
+            "initial_weight_pct": 16.9,
+            "val_auroc_without_it": 0.6663,
+            "delta_when_removed": 0.0041,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "visa_rgb",
+            "dataset_name": "VisA",
+            "modality": "rgb",
+            "solo_val_auroc": 0.75,
+            "domain_alignment": 0.6468,
+            "normal_stability": 0.287,
+            "initial_weight_pct": 16.9,
+            "val_auroc_without_it": 0.6612,
+            "delta_when_removed": -0.001,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_rgb",
+            "dataset_name": "MulSen-AD Source RGB",
+            "modality": "rgb",
+            "solo_val_auroc": 0.7159,
+            "domain_alignment": 0.8818,
+            "normal_stability": 0.9233,
+            "initial_weight_pct": 16.9,
+            "val_auroc_without_it": 0.6519,
+            "delta_when_removed": -0.0103,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mudestreda_spec",
+            "dataset_name": "Mudestreda Force Spectrogram",
+            "modality": "rgb",
+            "solo_val_auroc": 0.6193,
+            "domain_alignment": 0.2213,
+            "normal_stability": 0.6339,
+            "initial_weight_pct": 16.9,
+            "val_auroc_without_it": 0.6663,
+            "delta_when_removed": 0.0041,
+            "verdict_signal": "HARMFUL_PRUNE_CANDIDATE"
+          },
+          {
+            "dropped_expert": "mulsen_src_ir",
+            "dataset_name": "MulSen-AD Source IR",
+            "modality": "ir",
+            "solo_val_auroc": 0.7727,
+            "domain_alignment": 0.8413,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 15.52,
+            "val_auroc_without_it": 0.6477,
+            "delta_when_removed": -0.0145,
+            "verdict_signal": "HELPFUL_KEEP"
+          },
+          {
+            "dropped_expert": "mulsen_src_3d",
+            "dataset_name": "MulSen-AD Source 3D",
+            "modality": "3d",
+            "solo_val_auroc": 0.6753,
+            "domain_alignment": 0.9107,
+            "normal_stability": 1.0,
+            "initial_weight_pct": 16.9,
+            "val_auroc_without_it": 0.6074,
+            "delta_when_removed": -0.0548,
+            "verdict_signal": "HELPFUL_KEEP"
+          }
+        ]
+      },
+      "llm_pruning_decision": {
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "llm_latency_ms": 1932.42,
+        "llm_raw_output": "```json\n{\n  \"prune_experts\": [\"mudestreda_spec\"],\n  \"keep_experts\": [\n    \"mvtec_rgb\",\n    \"visa_rgb\",\n    \"mulsen_src_rgb\",\n    \"mulsen_src_ir\",\n    \"mulsen_src_3d\"\n  ],\n  \"decision_summary\": \"The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (+0.0041) and negative impact on AUROC (+0.0041). It has been pruned.\",\n  \"retrain_plan\": \"Retrain models using the remaining expert datasets.\"\n}\n```",
+        "prune_experts": [
+          "mudestreda_spec"
+        ],
+        "keep_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb",
+          "mulsen_src_ir",
+          "mulsen_src_3d"
+        ],
+        "decision_summary": "The Mudestreda Force Spectrogram dataset was identified as HARMFUL_PRUNE_CANDIDATE due to low domain alignment (+0.0041) and negative impact on AUROC (+0.0041). It has been pruned.",
+        "retrain_plan": "Retrain models using the remaining expert datasets."
+      },
+      "retrain_log": {
+        "surviving_experts": [
+          "mvtec_rgb",
+          "visa_rgb",
+          "mulsen_src_rgb"
+        ],
+        "epochs": 40,
+        "init_loss": 0.8755,
+        "final_loss": 0.1046,
+        "learned_scale": 0.158,
+        "checkpoint": "/home/juhyun/projects/Factory Hack 2026/results/adapters/retrained_spring_pad_rgb.pt"
+      },
+      "after_retrain_val_auroc": 0.6457,
+      "after_retrain_test_auroc": 0.9833,
+      "test_auroc_gain_pp": 0.42,
+      "final_weight_pct": {
+        "mvtec_rgb": 14.59,
+        "visa_rgb": 13.46,
+        "mulsen_src_rgb": 19.31,
+        "mudestreda_spec": 0.0,
+        "mulsen_src_ir": 20.13,
+        "mulsen_src_3d": 15.26,
+        "retrained_multi_rgb": 17.24
+      },
+      "per_sample_weights_pct_preview": [
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.95,
+          "visa_rgb": 13.8,
+          "mulsen_src_rgb": 19.79,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.14,
+          "mulsen_src_3d": 15.64,
+          "retrained_multi_rgb": 17.67
+        },
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.96,
+          "visa_rgb": 13.81,
+          "mulsen_src_rgb": 19.81,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.09,
+          "mulsen_src_3d": 15.65,
+          "retrained_multi_rgb": 17.68
+        },
+        {
+          "mvtec_rgb": 14.36,
+          "visa_rgb": 13.25,
+          "mulsen_src_rgb": 19.01,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 21.39,
+          "mulsen_src_3d": 15.02,
+          "retrained_multi_rgb": 16.97
+        },
+        {
+          "mvtec_rgb": 14.96,
+          "visa_rgb": 13.81,
+          "mulsen_src_rgb": 19.81,
+          "mudestreda_spec": 0.0,
+          "mulsen_src_ir": 18.09,
+          "mulsen_src_3d": 15.65,
+          "retrained_multi_rgb": 17.68
+        }
+      ],
+      "llm_sample_interpretations": [
+        {
+          "sample_idx": 10,
+          "verdict": "ANOMALY",
+          "fused_score": 6.883,
+          "weights_pct": {
+            "mvtec_rgb": 14.36,
+            "visa_rgb": 13.25,
+            "mulsen_src_rgb": 19.01,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 21.39,
+            "mulsen_src_3d": 15.02,
+            "retrained_multi_rgb": 16.97
+          },
+          "per_expert_z": {
+            "mvtec_rgb": 12.0,
+            "visa_rgb": 8.478,
+            "mulsen_src_rgb": 3.045,
+            "mudestreda_spec": 2.472,
+            "mulsen_src_ir": 4.149,
+            "mulsen_src_3d": 3.552,
+            "retrained_multi_rgb": 12.0
+          },
+          "dominant_experts": [
+            "mulsen_src_ir",
+            "mulsen_src_rgb"
+          ],
+          "interpretation": "[\"The dataset 'mvtec_rgb' and 'visa_rgb' have the highest scores indicating anomalies.\", 'These modalities suggest that there is an issue with the spring_pad component.']",
+          "action": "Further investigation into the 'mvtec_rgb' and 'visa_rgb' data to identify the root cause of the anomaly.",
+          "llm_latency_ms": 1571.11,
+          "ground_truth_label": "ANOMALY"
+        },
+        {
+          "sample_idx": 30,
+          "verdict": "NORMAL",
+          "fused_score": 0.039,
+          "weights_pct": {
+            "mvtec_rgb": 14.96,
+            "visa_rgb": 13.81,
+            "mulsen_src_rgb": 19.81,
+            "mudestreda_spec": 0.0,
+            "mulsen_src_ir": 18.09,
+            "mulsen_src_3d": 15.65,
+            "retrained_multi_rgb": 17.68
+          },
+          "per_expert_z": {
+            "mvtec_rgb": -0.05,
+            "visa_rgb": -0.087,
+            "mulsen_src_rgb": -0.234,
+            "mudestreda_spec": 1.817,
+            "mulsen_src_ir": -0.217,
+            "mulsen_src_3d": -0.387,
+            "retrained_multi_rgb": 0.219
+          },
+          "dominant_experts": [
+            "mulsen_src_rgb",
+            "mulsen_src_ir"
+          ],
+          "interpretation": "['The dataset with the highest anomaly scores is mvtec_rgb and visa_rgb.', 'These datasets have high anomaly scores (-0.05 and -0.09 respectively) indicating potential issues in the data.']",
+          "action": "Further investigation into these modalities is recommended to identify and address any anomalies or outliers present in the data.",
+          "llm_latency_ms": 1319.01,
+          "ground_truth_label": "NORMAL"
+        }
+      ]
+    }
+  },
+  "runtime_sec": 118.9
+}

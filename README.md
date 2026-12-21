@@ -8,6 +8,25 @@ Official codebase, reproducible benchmark scripts, compiled manuscript ([`paper/
 
 ---
 
+## Agentic Multi-Dataset Fine-Tuning, Per-Sample Weighting (%) & Autonomous LLM Ablation/Retraining
+
+In addition to frozen-FM LACE cascading, this repository implements an end-to-end **Self-Ablating Multi-Dataset Multimodal Agent** ([`dataset_adapters.py`](src/mfg_agent/core/dataset_adapters.py), [`ablation_agent.py`](src/mfg_agent/agents/ablation_agent.py), [`exp_agentic_multidataset_ablation.py`](scripts/exp_agentic_multidataset_ablation.py)) evaluated on **8 completely unseen 3-modal industrial targets** (`ICLR 2025 MulSen-AD`: `button_cell`, `capsule`, `flat_pad`, `nut`, `plastic_cylinder`, `screw`, `solar_panel`, `spring_pad`) using **target normal data only (0 target anomaly labels)**:
+
+1. **Per-Dataset FM Adapter Fine-Tuning (`6 Experts × 4 Datasets × 3 Modalities`)**: Real PyTorch AdamW fine-tuning of `ResidualPatchAdapter + PatchAnomalyDiscriminator` on `MVTec AD` (RGB), `VisA` (RGB), `MulSen-AD Source` (RGB / Thermal IR / 3D Laser, strictly disjoint 7 categories), and `Mudestreda Force Spectrogram` (domain-mismatched source).
+2. **Per-Sample Multi-Dataset Weighting (%)**: Computes explicit normalized fusion weights summing to `100%` for every sample and reports the final weight distribution across all datasets/modalities (`13.5%–18.7%` balanced across surviving multi-dataset/multimodal experts; `0.0%` on pruned harmful sources).
+3. **Autonomous `Qwen2.5-1.5B-Instruct` LLM Ablation → Pruning → GPU Retraining**: Runs modality-balanced Leave-One-Dataset-Out ablation strictly on normal-only target validation (0% test leakage), prunes negative-transfer `mudestreda_spec` on **8/8 unseen targets**, and retrains a unified adapter strictly on surviving datasets—raising mean target Test I-AUROC from **`92.38% → 95.98%` (`+3.60%p`; up to `+20.00%p` on `solar_panel`)**, beating the strongest single dataset (`VisA-RGB 91.31%`) by **`+4.67%p`**.
+
+<p align="center">
+  <img src="results/benchmarks/agentic_ablation_summary.png" width="95%" alt="Agentic Multi-Dataset Ablation, Final Weight Distribution (%), and Per-Target Gain" />
+</p>
+
+```bash
+# Reproduce Multi-Dataset Adapter Fine-Tuning + Qwen2.5 Autonomous Ablation & Retraining
+PYTHONPATH=src .venv/bin/python scripts/exp_agentic_multidataset_ablation.py
+```
+
+---
+
 ## Core Idea (One Unified Method, Zero Anomaly Labels, Zero FM Fine-Tuning)
 
 Deploying frozen pretrained Foundation Models (FMs) in industrial anomaly detection faces a tight compute–accuracy tradeoff, yet standard supervised cascades cannot be trained when **zero anomaly labels** exist and break under non-stationary streaming drift.
@@ -58,13 +77,16 @@ All results are strictly leak-free, zero-fine-tuning, measured on a single NVIDI
 ├── src/mfg_agent/
 │   ├── core/
 │   │   ├── lace.py                      # Unified LACE algorithm (H1/H2/H3 core)
+│   │   ├── dataset_adapters.py          # Per-dataset ResidualPatchAdapter + Discriminator FT & Retraining
+│   │   ├── zero_train.py                # Zero-train Mutual Scoring (LNAMD + MSM) & GMM self-calibration
 │   │   ├── agreement_cascade.py         # 1D FST-LTT calibration utilities
 │   │   └── eb_conditioning.py           # GPU Greedy k-Center Coreset & EB shrinkage
 │   ├── models/                          # Frozen FM wrappers (DINOv2, CLIP, Granite TTM, Chronos, BGE, TabICL, Qwen)
-│   ├── agents/                          # LangGraph Multi-FM Orchestrator (for interactive Studio)
+│   ├── agents/                          # LangGraph Orchestrator + Qwen2.5 Self-Ablation & Retrain Agent
 │   ├── data/                            # Dataset registry & loaders
 │   └── api/main.py                      # FastAPI + WebSocket backend for Studio UI
 ├── scripts/
+│   ├── exp_agentic_multidataset_ablation.py # Multi-dataset FT + LLM Per-Sample Weights + Self-Ablation + Retrain
 │   ├── exp_lace_vision.py               # LACE Vision Suite (MVTec-15 + VisA-12)
 │   ├── exp_lace_mulsen3modal.py         # LACE Cross-Modal Suite (ICLR 2025 MulSen-AD)
 │   ├── exp_lace_timeseries.py           # LACE Time-Series Suite (SMD-28 Pair A & B)

@@ -25,7 +25,8 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
   onClose,
   onLoadRun,
 }) => {
-  const [activeTab, setActiveTab] = useState<'diagnostics' | 'large_scale' | 'iclr' | 'conference' | 'history'>('diagnostics')
+  const [activeTab, setActiveTab] = useState<'agentic_ablation' | 'diagnostics' | 'large_scale' | 'iclr' | 'conference' | 'history'>('agentic_ablation')
+  const [selectedTarget, setSelectedTarget] = useState<string>('solar_panel')
   const [compareIds, setCompareIds] = useState<string[]>([])
 
   if (!open) return null
@@ -48,6 +49,13 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
   const diagSmd = largeScaleReport?.diag1_smd
   const diagVis = largeScaleReport?.diag2_vision
   const diagCmapss = largeScaleReport?.diag3_cmapss
+  const agAbl = largeScaleReport?.agentic_ablation
+  const agTargets = agAbl?.per_target ? Object.keys(agAbl.per_target) : []
+  const agCurTargetKey = agTargets.includes(selectedTarget) ? selectedTarget : agTargets[0] || ''
+  const agCurTarget = agCurTargetKey ? agAbl?.per_target?.[agCurTargetKey] : null
+  const agFinalWeights: [string, number][] = agAbl?.mean_final_weight_pct
+    ? (Object.entries(agAbl.mean_final_weight_pct) as [string, number][])
+    : []
 
   const mudStages = iclrReport?.mudestreda_iclr?.stages
     ? Object.entries(iclrReport.mudestreda_iclr.stages)
@@ -88,6 +96,13 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         <div className="inspector-tabs">
           <button
             type="button"
+            className={`inspector-tab ${activeTab === 'agentic_ablation' ? 'active' : ''}`}
+            onClick={() => setActiveTab('agentic_ablation')}
+          >
+            에이전트 자율 Ablation · 가중치%
+          </button>
+          <button
+            type="button"
             className={`inspector-tab ${activeTab === 'diagnostics' ? 'active' : ''}`}
             onClick={() => setActiveTab('diagnostics')}
           >
@@ -117,6 +132,223 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         </div>
 
         <div className="inspector-content">
+          {activeTab === 'agentic_ablation' && agAbl && (
+            <>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                  gap: 8,
+                  marginBottom: 12,
+                }}
+              >
+                <div className="inspector-card" style={{ marginBottom: 0 }}>
+                  <div style={{ fontSize: 10.5, color: '#94a3b8' }}>최고 단일 데이터셋 (Solo)</div>
+                  <div style={{ fontSize: 19, fontWeight: 700, color: '#94a3b8' }}>
+                    {agAbl.mean_solo_test_auroc
+                      ? `${(Math.max(...(Object.values(agAbl.mean_solo_test_auroc) as number[])) * 100).toFixed(2)}%`
+                      : '-'}
+                  </div>
+                  <div style={{ fontSize: 10.5, color: '#cbd5e1' }}>VisA-RGB 단독 최고치</div>
+                </div>
+                <div className="inspector-card" style={{ marginBottom: 0 }}>
+                  <div style={{ fontSize: 10.5, color: '#94a3b8' }}>Ablation 전 (All 6)</div>
+                  <div style={{ fontSize: 19, fontWeight: 700, color: '#f59e0b' }}>
+                    {`${(agAbl.mean_before_ablation_auroc * 100).toFixed(2)}%`}
+                  </div>
+                  <div style={{ fontSize: 10.5, color: '#cbd5e1' }}>부정전이 데이터 포함</div>
+                </div>
+                <div className="inspector-card" style={{ marginBottom: 0 }}>
+                  <div style={{ fontSize: 10.5, color: '#94a3b8' }}>LLM Ablation + 재학습 후</div>
+                  <div style={{ fontSize: 19, fontWeight: 700, color: '#10b981' }}>
+                    {`${(agAbl.mean_after_retrain_auroc * 100).toFixed(2)}%`}
+                  </div>
+                  <div style={{ fontSize: 10.5, color: '#34d399', fontWeight: 600 }}>
+                    {`Δ ${agAbl.mean_gain_pp >= 0 ? '+' : ''}${agAbl.mean_gain_pp.toFixed(2)}%p 상승`}
+                  </div>
+                </div>
+                <div className="inspector-card" style={{ marginBottom: 0 }}>
+                  <div style={{ fontSize: 10.5, color: '#94a3b8' }}>도메인 불일치 자동 제거</div>
+                  <div style={{ fontSize: 19, fontWeight: 700, color: '#38bdf8' }}>8 / 8</div>
+                  <div style={{ fontSize: 10.5, color: '#cbd5e1' }}>mudestreda_spec 100% Pruning</div>
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 }}>
+                <div className="inspector-card" style={{ marginBottom: 0 }}>
+                  <div style={{ fontWeight: 700, fontSize: 12.5, marginBottom: 6 }}>
+                    기준 1 · 최종 데이터셋/모달별 융합 가중치 분포 (%)
+                  </div>
+                  <PlotlyChart
+                    data={[
+                      {
+                        type: 'bar',
+                        orientation: 'h',
+                        y: agFinalWeights.map(([k, v]) => (v === 0 ? `${k} [PRUNED]` : k)),
+                        x: agFinalWeights.map(([, v]) => v),
+                        text: agFinalWeights.map(([, v]) => (v === 0 ? '0.0% (Pruned)' : `${v.toFixed(1)}%`)),
+                        textposition: 'outside',
+                        marker: {
+                          color: agFinalWeights.map(([k, v]) =>
+                            v === 0 ? '#ef4444' : k.includes('ir') ? '#f97316' : k.includes('3d') ? '#a855f7' : '#38bdf8'
+                          ),
+                        },
+                      },
+                    ]}
+                    layout={{
+                      height: 230,
+                      margin: { l: 135, r: 45, t: 10, b: 30 },
+                      paper_bgcolor: 'transparent',
+                      plot_bgcolor: 'transparent',
+                      font: { color: '#e2e8f0', size: 10.5 },
+                      xaxis: { title: '가중치 비중 (%)', range: [0, 26], gridcolor: '#1e293b' },
+                      yaxis: { autorange: 'reversed' },
+                    }}
+                  />
+                </div>
+
+                <div className="inspector-card" style={{ marginBottom: 0 }}>
+                  <div style={{ fontWeight: 700, fontSize: 12.5, marginBottom: 6 }}>
+                    기준 2 · 미관측 8개 공정 Before vs After 재학습 AUROC (%)
+                  </div>
+                  <PlotlyChart
+                    data={[
+                      {
+                        type: 'bar',
+                        name: 'Before (All 6)',
+                        x: agTargets,
+                        y: agTargets.map((t) => Number((agAbl.per_target[t].before_ablation_test_auroc * 100).toFixed(2))),
+                        marker: { color: '#f59e0b' },
+                      },
+                      {
+                        type: 'bar',
+                        name: 'After Agent Retrain',
+                        x: agTargets,
+                        y: agTargets.map((t) => Number((agAbl.per_target[t].after_retrain_test_auroc * 100).toFixed(2))),
+                        marker: { color: '#10b981' },
+                      },
+                    ]}
+                    layout={{
+                      height: 230,
+                      barmode: 'group',
+                      margin: { l: 42, r: 10, t: 10, b: 52 },
+                      paper_bgcolor: 'transparent',
+                      plot_bgcolor: 'transparent',
+                      font: { color: '#e2e8f0', size: 10 },
+                      yaxis: { range: [70, 102], gridcolor: '#1e293b' },
+                      legend: { orientation: 'h', y: 1.12 },
+                    }}
+                  />
+                </div>
+              </div>
+
+              {agCurTarget && (
+                <div className="inspector-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                    <div style={{ fontWeight: 700, fontSize: 12.5 }}>
+                      타겟 공정별 LLM 자율 Ablation · 건별 가중치(%) · 해석 상세
+                    </div>
+                    <select
+                      value={agCurTargetKey}
+                      onChange={(e) => setSelectedTarget(e.target.value)}
+                      style={{
+                        background: '#0f172a',
+                        color: '#e2e8f0',
+                        border: '1px solid #334155',
+                        borderRadius: 6,
+                        padding: '4px 8px',
+                        fontSize: 12,
+                      }}
+                    >
+                      {agTargets.map((t) => (
+                        <option key={t} value={t}>
+                          {t} ({(agAbl.per_target[t].before_ablation_test_auroc * 100).toFixed(1)}% → {(agAbl.per_target[t].after_retrain_test_auroc * 100).toFixed(1)}%)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div style={{ fontSize: 11.5, color: '#cbd5e1', marginBottom: 8, background: '#0f172a', padding: 8, borderRadius: 6 }}>
+                    <div>
+                      <strong>LLM 판단 ({agCurTarget.llm_pruning_decision?.llm_model}):</strong>{' '}
+                      제거(Pruned)=<span style={{ color: '#f87171', fontWeight: 700 }}>{JSON.stringify(agCurTarget.llm_pruning_decision?.prune_experts)}</span> ·{' '}
+                      유지(Kept)=<span style={{ color: '#34d399', fontWeight: 700 }}>{JSON.stringify(agCurTarget.llm_pruning_decision?.keep_experts)}</span>
+                    </div>
+                    <div style={{ marginTop: 4, color: '#94a3b8' }}>
+                      {agCurTarget.llm_pruning_decision?.retrain_plan}
+                    </div>
+                  </div>
+
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11, marginBottom: 10 }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid #334155', color: '#94a3b8', textAlign: 'left' }}>
+                        <th style={{ padding: '4px 6px' }}>데이터셋 모델</th>
+                        <th style={{ padding: '4px 6px' }}>모달</th>
+                        <th style={{ padding: '4px 6px' }}>도메인 정렬</th>
+                        <th style={{ padding: '4px 6px' }}>제거 시 ΔVal</th>
+                        <th style={{ padding: '4px 6px' }}>최종 가중치(%)</th>
+                        <th style={{ padding: '4px 6px' }}>판정</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(agCurTarget.ablation_report?.ablation_table || []).map((row: any) => (
+                        <tr key={row.dropped_expert} style={{ borderBottom: '1px solid #1e293b' }}>
+                          <td style={{ padding: '4px 6px', fontWeight: 600 }}>{row.dropped_expert}</td>
+                          <td style={{ padding: '4px 6px' }}>{row.modality}</td>
+                          <td style={{ padding: '4px 6px' }}>{Number(row.domain_alignment).toFixed(3)}</td>
+                          <td style={{ padding: '4px 6px', color: row.delta_when_removed > 0 ? '#f87171' : '#34d399' }}>
+                            {row.delta_when_removed >= 0 ? '+' : ''}
+                            {Number(row.delta_when_removed).toFixed(4)}
+                          </td>
+                          <td style={{ padding: '4px 6px', fontWeight: 700 }}>
+                            {`${Number(agCurTarget.final_weight_pct?.[row.dropped_expert] ?? 0).toFixed(1)}%`}
+                          </td>
+                          <td style={{ padding: '4px 6px' }}>
+                            <span
+                              style={{
+                                padding: '1px 6px',
+                                borderRadius: 4,
+                                fontSize: 10,
+                                background: row.verdict_signal === 'HARMFUL_PRUNE_CANDIDATE' ? '#7f1d1d' : '#064e3b',
+                                color: row.verdict_signal === 'HARMFUL_PRUNE_CANDIDATE' ? '#fecaca' : '#a7f3d0',
+                              }}
+                            >
+                              {row.verdict_signal === 'HARMFUL_PRUNE_CANDIDATE' ? 'PRUNED (0%)' : 'KEPT'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+
+                  <div style={{ fontWeight: 700, fontSize: 11.5, marginBottom: 4 }}>건별(Per-Sample) LLM 해석 & 모델 가중치(%) 예시</div>
+                  {(agCurTarget.llm_sample_interpretations || []).map((si: any) => (
+                    <div
+                      key={si.sample_idx}
+                      style={{ background: '#0f172a', padding: 8, borderRadius: 6, marginBottom: 6, fontSize: 11 }}
+                    >
+                      <div>
+                        <strong>Sample #{si.sample_idx}</strong> · 판정:{' '}
+                        <span style={{ color: si.verdict === 'ANOMALY' ? '#f87171' : '#34d399', fontWeight: 700 }}>
+                          {si.verdict}
+                        </span>{' '}
+                        (GT: {si.ground_truth_label}) · Fused={si.fused_score}
+                      </div>
+                      <div style={{ color: '#38bdf8', marginTop: 3 }}>
+                        가중치(%):{' '}
+                        {Object.entries(si.weights_pct || {})
+                          .map(([k, v]) => `${k} ${Number(v).toFixed(1)}%`)
+                          .join(' | ')}
+                      </div>
+                      <div style={{ color: '#cbd5e1', marginTop: 3 }}>
+                        {Array.isArray(si.interpretation) ? si.interpretation.join(' ') : si.interpretation}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
           {activeTab === 'diagnostics' && (
             <>
               <div

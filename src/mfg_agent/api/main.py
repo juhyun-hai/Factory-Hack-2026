@@ -335,6 +335,7 @@ def get_large_scale_benchmark() -> dict[str, Any]:
         ("lace_vision", "lace_vision_results.json"),
         ("lace_timeseries", "lace_timeseries_results.json"),
         ("lace_mulsen3modal", "lace_mulsen3modal_results.json"),
+        ("agentic_ablation", "agentic_multidataset_ablation_results.json"),
     ]:
         p = BENCHMARK_DIR / fname
         if p.exists():
@@ -345,6 +346,14 @@ def get_large_scale_benchmark() -> dict[str, Any]:
         else:
             out[key] = {}
     return out
+
+
+@app.get("/api/benchmarks/agentic_ablation")
+def get_agentic_ablation_benchmark() -> dict[str, Any]:
+    path = BENCHMARK_DIR / "agentic_multidataset_ablation_results.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.websocket("/ws/runs/{run_id}")
